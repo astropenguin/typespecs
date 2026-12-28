@@ -3,39 +3,36 @@ name = "typespecs"
 version = "12.0.0"
 description = "Data specifications via type hints"
 readme = "README.md"
-requires-python = ">=3.10,<4.0"
+requires-python = ">=3.11,<4.0"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
-    "pandas>=2",
-    "readonlydict>=2",
-    "typing-extensions>=4",
+  "pandas>=2",
+  "readonlydict>=2",
+  "typing-extensions>=4",
 ]
 keywords = [
-    "annotation",
-    "dataclass",
-    "dataframe",
-    "namedtuple",
-    "python",
-    "specification",
-    "typeddict",
-    "typing",
+  "annotation",
+  "dataclass",
+  "dataframe",
+  "namedtuple",
+  "python",
+  "specification",
+  "typeddict",
+  "typing",
 ]
 classifiers = [
-    "License :: OSI Approved :: MIT License",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
 ]
 
 [[project.authors]]
 name = "Akio Taniguchi"
 email = "mail@taniguchiak.io"
-
-[project.license]
-file = "LICENSE"
 
 [project.urls]
 homepage = "https://astropenguin.github.io/typespecs"
@@ -47,15 +44,21 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [
-    "black>=26",
-    "ipython>=8",
-    "myst-parser>=4",
-    "pandas-stubs>=2",
-    "pydata-sphinx-theme>=0.19",
-    "pyright>=1",
-    "pytest>=9",
-    "sphinx>=8",
+  "ipython>=9",
+  "myst-parser>=4",
+  "pandas-stubs>=2",
+  "pydata-sphinx-theme>=0.19",
+  "pytest>=9",
+  "ruff>=0.17",
+  "sphinx>=8",
+  "ty>=1",
 ]
 
 [tool.pyright]
 typeCheckingMode = "strict"
+
+[tool.ruff.lint.isort]
+known-third-party = ["typespecs"]
+
+[tool.uv.dependency-groups]
+dev = { requires-python = ">=3.11.5" }
