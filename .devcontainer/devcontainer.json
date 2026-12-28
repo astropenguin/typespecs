@@ -1,29 +1,46 @@
 {
     "name": "typespecs",
-    "image": "ghcr.io/astral-sh/uv:python3.13-bookworm",
+    "image": "ghcr.io/astral-sh/uv:python3.13-trixie",
+    "features": {
+        "ghcr.io/devcontainers/features/node:1": {},
+        "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {}
+    },
     "runArgs": [
         "--name=typespecs"
     ],
+    "mounts": [
+        "source=claude-typespecs,target=/root/.claude,type=volume",
+        "source=gh-typespecs,target=/root/.config/gh,type=volume"
+    ],
     "containerEnv": {
+        "CLAUDE_CONFIG_DIR": "/root/.claude",
         "UV_PROJECT_ENVIRONMENT": "/usr/local"
     },
-    "postCreateCommand": "uv sync --frozen",
+    "postCreateCommand": "uv sync --frozen && npm install --global pyright@1.1.414",
     "customizations": {
         "vscode": {
             "extensions": [
-                "ms-python.black-formatter",
+                "astral-sh.ty",
+                "charliermarsh.ruff",
                 "ms-python.python",
-                "streetsidesoftware.code-spell-checker",
-                "tamasfe.even-better-toml"
+                "tombi-toml.tombi"
             ],
             "settings": {
-                "black-formatter.importStrategy": "fromEnvironment",
-                "files.insertFinalNewline": true,
-                "files.trimTrailingWhitespace": true,
-                "python.analysis.autoImportCompletions": true,
-                "python.languageServer": "Pylance",
+                "python.defaultInterpreterPath": "/usr/local/bin/python",
+                "ruff.importStrategy": "fromEnvironment",
+                "ty.importStrategy": "fromEnvironment",
                 "[python]": {
-                    "editor.defaultFormatter": "ms-python.black-formatter",
+                    "editor.codeActionsOnSave": {
+                        "source.fixAll.ruff": "explicit",
+                        "source.organizeImports.ruff": "explicit"
+                    },
+                    "editor.defaultFormatter": "charliermarsh.ruff",
+                    "editor.formatOnSave": true,
+                    "editor.inlayHints.enabled": "off"
+                },
+                "[toml]": {
+                    "editor.defaultFormatter": "tombi-toml.tombi",
                     "editor.formatOnSave": true
                 }
             }
