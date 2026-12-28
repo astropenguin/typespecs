@@ -1,0 +1,72 @@
+[
+    {
+        "name": "12.1 (latest)",
+        "version": "12.1.0",
+        "url": "https://astropenguin.github.io/typespecs/"
+    },
+    {
+        "name": "12.0",
+        "version": "12.0.0",
+        "url": "https://astropenguin.github.io/typespecs/12.0.0/"
+    },
+    {
+        "name": "11.0",
+        "version": "11.0.1",
+        "url": "https://astropenguin.github.io/typespecs/11.0.1/"
+    },
+    {
+        "name": "10.1",
+        "version": "10.1.0",
+        "url": "https://astropenguin.github.io/typespecs/10.1.0/"
+    },
+    {
+        "name": "10.0",
+        "version": "10.0.1",
+        "url": "https://astropenguin.github.io/typespecs/10.0.1/"
+    },
+    {
+        "name": "9.0",
+        "version": "9.0.0",
+        "url": "https://astropenguin.github.io/typespecs/9.0.0/"
+    },
+    {
+        "name": "8.0",
+        "version": "8.0.0",
+        "url": "https://astropenguin.github.io/typespecs/8.0.0/"
+    },
+    {
+        "name": "7.0",
+        "version": "7.0.2",
+        "url": "https://astropenguin.github.io/typespecs/7.0.2/"
+    },
+    {
+        "name": "6.0",
+        "version": "6.0.0",
+        "url": "https://astropenguin.github.io/typespecs/6.0.0/"
+    },
+    {
+        "name": "5.0",
+        "version": "5.0.0",
+        "url": "https://astropenguin.github.io/typespecs/5.0.0/"
+    },
+    {
+        "name": "4.0",
+        "version": "4.0.0",
+        "url": "https://astropenguin.github.io/typespecs/4.0.0/"
+    },
+    {
+        "name": "3.0",
+        "version": "3.0.0",
+        "url": "https://astropenguin.github.io/typespecs/3.0.0/"
+    },
+    {
+        "name": "2.0",
+        "version": "2.0.2",
+        "url": "https://astropenguin.github.io/typespecs/2.0.2/"
+    },
+    {
+        "name": "1.0",
+        "version": "1.0.0",
+        "url": "https://astropenguin.github.io/typespecs/1.0.0/"
+    }
+]
