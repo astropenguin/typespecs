@@ -10,21 +10,22 @@ __all__ = [
 # standard library
 from collections.abc import Hashable, Iterable, Iterator, Mapping
 from enum import Enum, auto
-from typing import TYPE_CHECKING, Annotated, Any, TypeVar, overload
+from typing import TYPE_CHECKING, Annotated, Any, NotRequired, Self, TypeVar, overload
 
 # dependencies
 import pandas as pd
 from readonlydict import Items, ReadonlyDict
-from typing_extensions import NotRequired, Self, TypedDict
+from typing_extensions import TypedDict
+
 from .mapping import (
     Multiple,
     Resolver,
     fill,
-    group as group_,
-    merge as merge_,
     pop,
     sort,
 )
+from .mapping import group as group_
+from .mapping import merge as merge_
 from .typing import (
     del_metadata,
     get_annotations,

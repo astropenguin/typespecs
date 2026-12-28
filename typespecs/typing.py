@@ -9,16 +9,20 @@ __all__ = [
 ]
 
 # standard library
-from typing import Annotated, Any, Literal, TypeVar, overload
-from typing import _strip_annotations  # type: ignore
+from typing import (
+    Annotated,
+    Any,
+    Literal,
+    TypeVar,
+    _strip_annotations,  # type: ignore
+    get_args,
+    get_origin,
+    overload,
+)
 from warnings import warn
 
 # dependencies
-from typing_extensions import (
-    get_annotations as _get_annotations,
-    get_args,
-    get_origin,
-)
+from typing_extensions import get_annotations as _get_annotations
 
 # type hints
 TAny = TypeVar("TAny")
