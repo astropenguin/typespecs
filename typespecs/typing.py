@@ -39,7 +39,7 @@ def del_metadata(annotation: Any, /, *, recursive: bool = False) -> Any:
         Metadata-stripped annotation.
     """
     if recursive:
-        return _strip_annotations(annotation)  # type: ignore
+        return _strip_annotations(annotation)  # pyright: ignore
     elif has_metadata(annotation):
         return get_args(annotation)[0]
     else:

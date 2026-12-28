@@ -98,7 +98,7 @@ def merge(
         Merged dictionary.
     """
     mappings = list(mappings)
-    resolvers: Mapping[Hashable, Resolver]
+    resolvers: dict[Hashable, Resolver]
 
     if isinstance(resolver, Mapping):
         resolvers = dict.fromkeys(keys_of(mappings), override)
@@ -163,7 +163,7 @@ def sort(
     """
 
     def key_of(mapping: TMapping, /) -> SortKey:
-        return key(mapping) if callable(key) else mapping[key]
+        return cast(SortKey, key(mapping) if callable(key) else mapping[key])
 
     return sorted(mappings, key=key_of, reverse=reverse)
 
