@@ -1345,7 +1345,7 @@ wheels = [
 
 [[package]]
 name = "typespecs"
-version = "12.1.0"
+version = "12.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "pandas" },

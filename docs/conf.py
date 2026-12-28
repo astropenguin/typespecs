@@ -1,7 +1,7 @@
 author = "Akio Taniguchi"
 copyright = "2025-2026 Akio Taniguchi"
 project = "Typespecs"
-release = version = "12.1.0"
+release = version = "12.1.1"
 
 extensions = [
     "myst_parser",
