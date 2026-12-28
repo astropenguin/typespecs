@@ -17,7 +17,7 @@
         "CLAUDE_CONFIG_DIR": "/root/.claude",
         "UV_PROJECT_ENVIRONMENT": "/usr/local"
     },
-    "postCreateCommand": "uv sync --frozen && npm install --global pyright@1.1.414",
+    "postCreateCommand": "uv sync --frozen",
     "customizations": {
         "vscode": {
             "extensions": [
