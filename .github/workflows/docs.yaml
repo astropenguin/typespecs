@@ -9,7 +9,7 @@ jobs:
   job:
     name: Docs
     runs-on: ubuntu-latest
-    container: ghcr.io/astral-sh/uv:python3.13-bookworm
+    container: ghcr.io/astral-sh/uv:python3.13-trixie
     env:
       UV_PROJECT_ENVIRONMENT: /usr/local
     permissions:
