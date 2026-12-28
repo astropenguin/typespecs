@@ -1,18 +1,16 @@
 __all__ = [
-    # submodules
-    "core",
-    "mapping",
-    "typing",
-    # aliases
     "ITSELF",
     "Config",
     "Consts",
     "Spec",
+    "core",
     "from_annotated",
     "from_annotation",
     "from_annotations",
+    "mapping",
+    "typing",
 ]
-__version__ = "12.0.0"
+__version__ = "12.1.0"
 
 
 # dependencies
