@@ -1065,14 +1065,11 @@ wheels = [
 
 [[package]]
 name = "readonlydict"
-version = "2.1.1"
+version = "2.2.0"
 source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/f8/d9/21ce3c72b854df1c4c36ffa6688afba8c59675579ba2916872f2dd47026e/readonlydict-2.1.1.tar.gz", hash = "sha256:4fabf13017ebb2bfde869be7a52043f47a29eb84d119a3c9397b8398ace05f80", size = 92858, upload-time = "2026-09-15T05:50:07.844Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a2/69/9e2b34368de3062e87c753f6f4f5bad1a70ef01c45ecfd6c6fe3e59143a6/readonlydict-2.2.0.tar.gz", hash = "sha256:ec530942aae7a13070ea97c1fe65c3ca60edce97517ba389a3edde65b7c0c40c", size = 90180, upload-time = "2026-12-28T16:17:40.212Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/64/3a/2f20787349112bafb972792025322e5ad02787bec69a16f9bb2fa38d94bb/readonlydict-2.1.1-py3-none-any.whl", hash = "sha256:d42e57fa8a301d8e5c8e221ed9c0fc8878cd4ad3e2fe5f6476b3feaed2a03d51", size = 6329, upload-time = "2026-09-15T05:50:08.681Z" },
+    { url = "https://files.pythonhosted.org/packages/53/5d/1324d23445a3b0adce86c9e8eacd70c07dc45843000186095f8f36d24545/readonlydict-2.2.0-py3-none-any.whl", hash = "sha256:62717e4a8fe6b51e1820507e9f23289765d3e8f6a2ed0dbdd9f25f76379a8b53", size = 5634, upload-time = "2026-12-28T16:17:39.377Z" },
 ]
 
 [[package]]
