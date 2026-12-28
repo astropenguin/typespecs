@@ -363,3 +363,34 @@ def test_from_annotations_with_conflict() -> None:
         specs,
         check_exact=True,
     )
+
+
+def test_from_annotations_with_order() -> None:
+    annotations = {
+        "a": dict[str, int],
+        "c": dict[str, list[int]],
+        "b": dict[str, int],
+    }
+
+    # rows: definition order, and a parent before its sub-annotations
+    specs = ts.from_annotations(annotations, merge=False)
+    assert list(specs.index) == [
+        *("a", "a/0", "a/1"),
+        *("c", "c/0", "c/1", "c/1/0"),
+        *("b", "b/0", "b/1"),
+    ]
+
+    specs = ts.from_annotations(annotations, merge=True)
+    assert list(specs.index) == ["a", "c", "b"]
+
+
+def test_from_annotations_with_priority() -> None:
+    first = Ann[str, ts.Spec(x="first", y="first", z="first")]
+    second = Ann[int, ts.Spec(x="second", y="second")]
+    parent = Ann[dict[first, second], ts.Spec(x="parent")]
+
+    # merge: first sub-annotation < second sub-annotation < parent
+    specs = ts.from_annotations({"a": parent}, merge=True)
+    assert specs.loc["a", "x"] == "parent"
+    assert specs.loc["a", "y"] == "second"
+    assert specs.loc["a", "z"] == "first"

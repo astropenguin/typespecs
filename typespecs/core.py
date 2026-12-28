@@ -357,22 +357,19 @@ def pre(
     def to_key(spec: dict[Hashable, Any], /) -> tuple[Hashable, ...]:
         return key_of(spec[Consts.INDICES])
 
+    # merge order: sub-annotations (in definition order), then their parent
     specs = sort(
         find(annotation, depth=depth, indices=(index,), type=type),
         Consts.INDICES,
     )
 
     if merge:
-        return sort(
-            [merge_(specs, conflict)],
-            Consts.INDICES,
-            reverse=True,
-        )
+        return [merge_(specs, conflict)]
     else:
+        # row order: parent, then its sub-annotations (in definition order)
         return sort(
             [merge_(group, conflict) for group in group_(specs, to_key)],
-            Consts.INDICES,
-            reverse=True,
+            to_key,
         )
 
 
