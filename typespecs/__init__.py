@@ -10,7 +10,7 @@ __all__ = [
     "mapping",
     "typing",
 ]
-__version__ = "12.1.0"
+__version__ = "12.1.1"
 
 
 # dependencies
