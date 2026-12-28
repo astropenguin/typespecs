@@ -394,3 +394,9 @@ def test_from_annotations_with_priority() -> None:
     assert specs.loc["a", "x"] == "parent"
     assert specs.loc["a", "y"] == "second"
     assert specs.loc["a", "z"] == "first"
+
+
+def test_from_annotations_without_type() -> None:
+    for merge in (True, False):
+        specs = ts.from_annotations(ANNOTATIONS, merge=merge, type=None)
+        assert "type" not in specs.columns

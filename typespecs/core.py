@@ -340,6 +340,7 @@ def find(
                 subann,
                 depth=None if depth is None else depth - 1,
                 indices=(*indices, order),
+                type=type,
             )
 
 
