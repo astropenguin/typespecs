@@ -1,4 +1,5 @@
 # standard library
+import sys
 from dataclasses import InitVar, dataclass, field, fields
 from typing import Annotated, Any, ClassVar, Literal, TypedDict
 
@@ -201,6 +202,13 @@ def test_is_basemodel() -> None:
     assert not is_basemodel(Data)
     assert not is_basemodel(Plain)
     assert not is_basemodel(0)
+
+
+def test_is_basemodel_without_pydantic(monkeypatch: pytest.MonkeyPatch) -> None:
+    # None makes the import of the module fail
+    monkeypatch.setitem(sys.modules, "pydantic", None)
+    assert not is_basemodel(Model)
+    assert not is_basemodel(Data)
 
 
 def test_is_literal() -> None:
