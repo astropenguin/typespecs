@@ -5,6 +5,15 @@
 - Add the labels that fit the issue (`bug`, `docs`, `env`, or `feature`, and also `release` if the package version is updated).
 - Set the milestone to the next major version (e.g., `v13` if the current version is `v12.1.1`). Create the milestone if it does not exist.
 
+## Docstrings
+
+- Write docstrings in Google style for modules, classes, functions, type aliases, and constants if they help readers understand the code. Self-explanatory ones (e.g., type variables and local functions) do not need them.
+- For functions, write a one-line summary, `Args`, `Returns`, and `Raises` (only if necessary). A one-line summary is enough for special methods and tests.
+- For type aliases, constants, and attributes, write a string literal just below the definition.
+- Write what is hard to know from the code or type hints (e.g., meaning of `None`, priority, and edge cases), and confirm that it matches the actual behavior.
+- Use the same term for the same thing across docstrings.
+- Apply these rules to the code to be added or changed. Do not update other docstrings unless the user asks for it.
+
 ## Commit messages
 
 - Start the subject with the GitHub issue number, followed by a short imperative summary in English: `#<issue number> <Summary>` (e.g., `#93 Update project dependencies`).
