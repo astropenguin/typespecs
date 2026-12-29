@@ -163,10 +163,10 @@ def has_metadata(annotation: Any, /) -> bool:
 
 
 def is_basemodel(cls_or_obj: Any, /) -> bool:
-    """Simply check if given class or object is a Pydantic model without Pydantic.
+    """Simply check if given class or object is a Pydantic model.
 
-    This function does not import Pydantic. Instead, it checks if the class has
-    the attributes that are specific to ``BaseModel`` of Pydantic 2.
+    Pydantic is not required: if it is not installed,
+    this function always returns ``False``.
 
     Args:
         cls_or_obj: Class or object to inspect.
@@ -177,7 +177,13 @@ def is_basemodel(cls_or_obj: Any, /) -> bool:
         because they do not inherit ``BaseModel``.
     """
     cls = cls_or_obj if isinstance(cls_or_obj, type) else type(cls_or_obj)
-    return hasattr(cls, "__pydantic_root_model__") and hasattr(cls, "model_fields")
+
+    try:
+        from pydantic import BaseModel
+    except ImportError:
+        return False
+
+    return issubclass(cls, BaseModel)
 
 
 def is_literal(annotation: Any, /) -> bool:
