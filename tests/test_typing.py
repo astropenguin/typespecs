@@ -1,5 +1,5 @@
 # standard library
-from dataclasses import dataclass, fields
+from dataclasses import InitVar, dataclass, field, fields
 from typing import Annotated, Any, ClassVar, Literal, TypedDict
 
 # dependencies
@@ -128,9 +128,31 @@ def test_get_annotations_with_multiple_dataclasses(decorator: Any) -> None:
     class Child(Plain, Left, Right):
         b: Annotated[int, "Child"]
 
-    expected = {field.name: field.type for field in fields(Child)}
+    expected = {f.name: f.type for f in fields(Child)}
     assert get_annotations(Child) == expected
     assert get_annotations(Child)["a"] == Annotated[int, "Root"]
+
+
+def test_get_annotations_with_init_options() -> None:
+    @dataclass
+    class Child:
+        a: InitVar[Annotated[int, "Child"]]
+        b: Annotated[int, "Child"] = field(init=False)
+
+        def __post_init__(self, a: int) -> None:
+            self.b = a
+
+    @pydantic_dataclass
+    class PydanticChild:
+        a: InitVar[Annotated[int, "Child"]]
+        b: Annotated[int, "Child"] = field(init=False)
+
+        def __post_init__(self, a: int) -> None:
+            self.b = a
+
+    # only fields that have data in the instance must be included
+    assert get_annotations(Child(0)) == {"b": Annotated[int, "Child"]}
+    assert get_annotations(PydanticChild(0)) == {"b": Annotated[int, "Child"]}
 
 
 def test_get_annotations_with_multiple_models() -> None:
@@ -172,14 +194,10 @@ def test_has_metadata() -> None:
 
 
 def test_is_basemodel() -> None:
-    @dataclass
-    class Child(PydanticData):
-        pass
-
+    assert is_basemodel(BaseModel)
     assert is_basemodel(Model)
     assert is_basemodel(Model(a=0, b=0))
-    assert is_basemodel(PydanticData)
-    assert not is_basemodel(Child)
+    assert not is_basemodel(PydanticData)
     assert not is_basemodel(Data)
     assert not is_basemodel(Plain)
     assert not is_basemodel(0)
