@@ -90,18 +90,20 @@ def get_annotations(cls_or_obj: Any, /) -> dict[str, Any]:
         and the inherited ones are not included.
 
     Note:
-        Pydantic models and dataclasses are handled separately because each has
-        its own rule to collect fields from the parent classes. If the annotations
-        were collected by another rule, those of a different parent class could be
-        chosen in multiple inheritance. Following their rules ensures that
-        the metadata come from the same annotations as those used for the fields
+        Pydantic models and dataclasses are handled separately because
+        their fields (i.e., annotations) and the data stored in their instances
+        basically correspond one-to-one. As the data include those of the fields
+        inherited from the parent classes, the annotations should include them too.
+        The fields are collected by Pydantic or ``dataclasses``, not by this function,
+        because each has its own rule to choose one from the parent classes
+        in multiple inheritance. This ensures that the metadata come from
+        the same annotations as those used for the fields
         (e.g., for the validation by Pydantic).
     """
-    cls = cls_or_obj if isinstance(cls_or_obj, type) else type(cls_or_obj)
+    cls: Any = cls_or_obj if isinstance(cls_or_obj, type) else type(cls_or_obj)
 
     if is_basemodel(cls):
-        pydantic_fields: dict[str, Any] = vars(cls)["__pydantic_fields__"]
-        return {name: f.rebuild_annotation() for name, f in pydantic_fields.items()}
+        return {name: f.rebuild_annotation() for name, f in cls.model_fields.items()}
 
     if is_dataclass(cls):
         return {f.name: f.type for f in fields(cls)}
@@ -161,22 +163,21 @@ def has_metadata(annotation: Any, /) -> bool:
 
 
 def is_basemodel(cls_or_obj: Any, /) -> bool:
-    """Check if given class or object is a Pydantic model.
+    """Simply check if given class or object is a Pydantic model without Pydantic.
 
-    Dataclasses of Pydantic are also regarded as Pydantic models.
-    Pydantic is not imported, so this function works without it.
+    This function does not import Pydantic. Instead, it checks if the class has
+    the attributes that are specific to ``BaseModel`` of Pydantic 2.
 
     Args:
         cls_or_obj: Class or object to inspect.
 
     Returns:
-        ``True`` if the class (or that of the object) itself has the fields
-        collected by Pydantic (2.10 or later). ``False`` otherwise, including
-        a standard dataclass that inherits a dataclass of Pydantic,
-        because Pydantic does not validate it.
+        ``True`` if it is a subclass or instance of ``BaseModel``.
+        ``False`` otherwise, including dataclasses of Pydantic,
+        because they do not inherit ``BaseModel``.
     """
     cls = cls_or_obj if isinstance(cls_or_obj, type) else type(cls_or_obj)
-    return "__pydantic_fields__" in vars(cls)
+    return hasattr(cls, "__pydantic_root_model__") and hasattr(cls, "model_fields")
 
 
 def is_literal(annotation: Any, /) -> bool:
