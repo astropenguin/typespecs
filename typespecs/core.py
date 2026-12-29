@@ -1,3 +1,5 @@
+"""Core features to create specification DataFrames from annotations."""
+
 __all__ = [
     "Config",
     "Consts",
@@ -39,12 +41,24 @@ class Consts(Enum):
     """Constants for typespecs."""
 
     INDICES = auto()
-    """Key for the indices of a type specification (internal use)."""
+    """Key for the indices of a type specification (internal use).
+
+    The indices are a tuple of the root index, the orders of sub-annotations,
+    infinity, and the order of the type specification in the annotation (if any).
+    The infinity separates the row from the order, and sorts the annotation
+    after its sub-annotations.
+    """
 
     ITSELF = auto()
-    """Sentinel for specifying metadata-stripped annotation itself."""
+    """Sentinel for specifying metadata-stripped annotation itself.
+
+    If it is used as a value of a type specification,
+    it is replaced by the metadata-stripped annotation
+    that has the type specification.
+    """
 
     def __repr__(self) -> str:
+        """Return ``repr(self)``."""
         return f"<{self.name}>"
 
 
@@ -144,7 +158,7 @@ def from_annotated(
     """Create a specification DataFrame from given object with annotations.
 
     Args:
-        obj: The object to convert.
+        obj: Object to convert.
         conflict: Resolution strategy for conflicts between metadata.
             Either a single resolution or a mapping of column names
             to resolutions is accepted. As built-in resolutions,
@@ -220,7 +234,7 @@ def from_annotation(
     """Create a specification DataFrame from given annotation.
 
     Args:
-        obj: The annotation to convert.
+        obj: Annotation to convert.
         conflict: Resolution strategy for conflicts between metadata.
             Either a single resolution or a mapping of column names
             to resolutions is accepted. As built-in resolutions,
@@ -269,7 +283,7 @@ def from_annotations(
     """Create a specification DataFrame from given annotations.
 
     Args:
-        obj: The annotations to convert.
+        obj: Mapping of indices to annotations to convert.
         conflict: Resolution strategy for conflicts between metadata.
             Either a single resolution or a mapping of column names
             to resolutions is accepted. As built-in resolutions,
@@ -317,7 +331,22 @@ def find(
     indices: tuple[Hashable, ...] = ("root",),
     type: str | None = "type",
 ) -> Iterator[dict[Hashable, Any]]:
-    """Find all type specifications (with indices) in given annotation."""
+    """Find all type specifications (with indices) in given annotation.
+
+    Args:
+        annotation: Annotation to search.
+        depth: Maximum depth of sub-annotations to search.
+            If it is ``None``, all sub-annotations will be searched.
+        indices: Indices of the annotation.
+        type: Key for the metadata-stripped annotations.
+            If it is ``None``, they will not be included.
+
+    Yields:
+        Dictionary of each type specification with its indices
+        (``Consts.INDICES``). For each annotation, a dictionary without
+        any type specification comes first, so that annotations
+        without type specifications are also found.
+    """
     itself = del_metadata(annotation, recursive=True)
 
     if type is None:
@@ -353,7 +382,25 @@ def pre(
     merge: bool = True,
     type: str | None = "type",
 ) -> list[dict[Hashable, Any]]:
-    """Create a list of type specifications from given annotation."""
+    """Create a list of type specifications (with indices) from given annotation.
+
+    Args:
+        annotation: Annotation to convert.
+        conflict: Resolution strategy for conflicts between metadata.
+            See ``from_annotation`` for details.
+        depth: Maximum depth of sub-annotations to search.
+            If it is ``None``, all sub-annotations will be searched.
+        index: Root index of the annotation.
+        merge: Whether to merge all sub-annotations into a single dictionary.
+            If it is ``False``, each sub-annotation will have its own dictionary.
+        type: Key for the metadata-stripped annotations.
+            If it is ``None``, they will not be included.
+
+    Returns:
+        List of dictionaries, each of which corresponds to a row
+        of the specification DataFrame. An annotation comes before
+        its sub-annotations, while its metadata have priority over theirs.
+    """
 
     def to_key(spec: dict[Hashable, Any], /) -> tuple[Hashable, ...]:
         return key_of(spec[Consts.INDICES])
@@ -380,7 +427,18 @@ def post(
     default: Multiple[Any] = pd.NA,
     separator: str = "/",
 ) -> pd.DataFrame:
-    """Create a specification DataFrame from given type specifications."""
+    """Create a specification DataFrame from given type specifications.
+
+    Args:
+        specs: List of type specifications (with indices) created by ``pre``.
+            The indices are removed from them in-place.
+        default: Default value for each column.
+            See ``from_annotation`` for details.
+        separator: Separator for concatenating root and sub-indices.
+
+    Returns:
+        Created specification DataFrame, whose columns are sorted by name.
+    """
 
     def to_index(indices: tuple[Hashable, ...], /) -> str:
         return separator.join(map(str, key_of(indices)))
@@ -395,5 +453,12 @@ def post(
 
 
 def key_of(indices: tuple[Hashable, ...], /) -> tuple[Hashable, ...]:
-    """Return the subset of the given indices that is valid for a key."""
+    """Return the part of given indices that identifies an annotation.
+
+    Args:
+        indices: Indices of a type specification (see ``Consts.INDICES``).
+
+    Returns:
+        Indices before the infinity.
+    """
     return indices[: indices.index(float("inf"))]

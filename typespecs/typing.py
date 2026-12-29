@@ -1,3 +1,5 @@
+"""Utilities to inspect annotations and their metadata."""
+
 __all__ = [
     "del_metadata",
     "get_annotation",
@@ -55,6 +57,10 @@ def get_annotation(annotation: Any, /, *, recursive: bool = False) -> Any:
 
     Returns:
         Metadata-stripped annotation.
+
+    Note:
+        This function will be deprecated in the next major version.
+        Use ``del_metadata`` instead.
     """
     warn(
         "This function will be deprecated in the next major version."

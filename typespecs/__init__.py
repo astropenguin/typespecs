@@ -1,3 +1,5 @@
+"""Data specifications via type hints."""
+
 __all__ = [
     "ITSELF",
     "Config",
@@ -19,4 +21,7 @@ from .core import *
 
 # constants
 ITSELF = Consts.ITSELF
-"""Sentinel for specifying metadata-stripped annotation itself."""
+"""Sentinel for specifying metadata-stripped annotation itself.
+
+Alias of ``Consts.ITSELF``.
+"""
