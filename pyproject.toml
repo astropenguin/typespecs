@@ -47,6 +47,7 @@ dev = [
   "ipython>=9",
   "myst-parser>=4",
   "pandas-stubs>=2",
+  "pydantic>=2.10",
   "pydata-sphinx-theme>=0.19",
   "pyright>=1",
   "pytest>=9",
