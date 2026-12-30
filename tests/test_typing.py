@@ -18,36 +18,36 @@ from typespecs.typing import (
 )
 
 
-class Plain:
-    """Class that is neither a dataclass nor Pydantic model."""
+class OrdinaryClass:
+    """Class that is neither a dataclass nor a Pydantic model."""
 
-    a: Annotated[int, "Plain"]
+    a: Annotated[int, "OrdinaryClass"]
 
 
 @dataclass
-class Data:
-    """Dataclass with an annotation that is not a field."""
+class StandardDataclass:
+    """Standard dataclass with an annotation that is not a field."""
 
-    a: Annotated[int, "Data"]
-    b: Annotated[int, "Data"]
-    c: ClassVar[Annotated[int, "Data"]] = 0
+    a: Annotated[int, "StandardDataclass"]
+    b: Annotated[int, "StandardDataclass"]
+    c: ClassVar[Annotated[int, "StandardDataclass"]] = 0
 
 
 @pydantic_dataclass
-class PydanticData:
+class PydanticDataclass:
     """Dataclass of Pydantic with an annotation that is not a field."""
 
-    a: Annotated[int, "PydanticData"]
-    b: Annotated[int, "PydanticData"]
-    c: ClassVar[Annotated[int, "PydanticData"]] = 0
+    a: Annotated[int, "PydanticDataclass"]
+    b: Annotated[int, "PydanticDataclass"]
+    c: ClassVar[Annotated[int, "PydanticDataclass"]] = 0
 
 
-class Model(BaseModel):
+class PydanticModel(BaseModel):
     """Pydantic model with an annotation that is not a field."""
 
-    a: Annotated[int, "Model"]
-    b: Annotated[int, "Model"]
-    c: ClassVar[Annotated[int, "Model"]] = 0
+    a: Annotated[int, "PydanticModel"]
+    b: Annotated[int, "PydanticModel"]
+    c: ClassVar[Annotated[int, "PydanticModel"]] = 0
 
 
 def identity(cls: Any, /) -> Any:
@@ -70,7 +70,7 @@ def test_get_annotations() -> None:
 
 
 def test_get_annotations_with_plain_class() -> None:
-    class Child(Plain):
+    class Child(OrdinaryClass):
         b: Annotated[int, "Child"]
 
     assert get_annotations(Child) == {"b": Annotated[int, "Child"]}
@@ -80,11 +80,11 @@ def test_get_annotations_with_plain_class() -> None:
 @pytest.mark.parametrize(
     ("parent", "decorator"),
     [
-        (Data, dataclass),
-        (Data, pydantic_dataclass),
-        (PydanticData, dataclass),
-        (PydanticData, pydantic_dataclass),
-        (Model, identity),
+        (StandardDataclass, dataclass),
+        (StandardDataclass, pydantic_dataclass),
+        (PydanticDataclass, dataclass),
+        (PydanticDataclass, pydantic_dataclass),
+        (PydanticModel, identity),
     ],
 )
 def test_get_annotations_with_inheritance(parent: Any, decorator: Any) -> None:
@@ -103,7 +103,9 @@ def test_get_annotations_with_inheritance(parent: Any, decorator: Any) -> None:
     assert list(get_annotations(Child)) == list(expected)
 
 
-@pytest.mark.parametrize("parent", [Data, PydanticData, Model])
+@pytest.mark.parametrize(
+    "parent", [StandardDataclass, PydanticDataclass, PydanticModel]
+)
 def test_get_annotations_without_new_field(parent: Any) -> None:
     class Child(parent):
         pass
@@ -126,7 +128,7 @@ def test_get_annotations_with_multiple_dataclasses(decorator: Any) -> None:
         a: Annotated[int, "Right"]
 
     @decorator
-    class Child(Plain, Left, Right):
+    class Child(OrdinaryClass, Left, Right):
         b: Annotated[int, "Child"]
 
     expected = {f.name: f.type for f in fields(Child)}
@@ -166,7 +168,7 @@ def test_get_annotations_with_multiple_models() -> None:
     class Right(Root):
         a: Annotated[int, "Right", Field(ge=1)]
 
-    class Child(Plain, Left, Right):
+    class Child(OrdinaryClass, Left, Right):
         b: Annotated[int, "Child"]
 
     # metadata must come from the annotation used for the validation
@@ -196,19 +198,19 @@ def test_has_metadata() -> None:
 
 def test_is_basemodel() -> None:
     assert is_basemodel(BaseModel)
-    assert is_basemodel(Model)
-    assert is_basemodel(Model(a=0, b=0))
-    assert not is_basemodel(PydanticData)
-    assert not is_basemodel(Data)
-    assert not is_basemodel(Plain)
+    assert is_basemodel(PydanticModel)
+    assert is_basemodel(PydanticModel(a=0, b=0))
+    assert not is_basemodel(PydanticDataclass)
+    assert not is_basemodel(StandardDataclass)
+    assert not is_basemodel(OrdinaryClass)
     assert not is_basemodel(0)
 
 
 def test_is_basemodel_without_pydantic(monkeypatch: pytest.MonkeyPatch) -> None:
     # None makes the import of the module fail
     monkeypatch.setitem(sys.modules, "pydantic", None)
-    assert not is_basemodel(Model)
-    assert not is_basemodel(Data)
+    assert not is_basemodel(PydanticModel)
+    assert not is_basemodel(StandardDataclass)
 
 
 def test_is_literal() -> None:
