@@ -76,13 +76,21 @@ def get_annotations(cls_or_obj: Any, /) -> dict[str, Any]:
         the same annotations as those used for the fields
         (e.g., for the validation by Pydantic).
     """
-    cls: Any = cls_or_obj if isinstance(cls_or_obj, type) else type(cls_or_obj)
+    if isinstance(cls_or_obj, type):
+        cls: Any = cls_or_obj
+    else:
+        cls = type(cls_or_obj)  # pyright: ignore
 
     if is_basemodel(cls):
-        return {name: f.rebuild_annotation() for name, f in cls.model_fields.items()}
+        # fmt: off
+        return {
+            name: field.rebuild_annotation()
+            for name, field in cls.model_fields.items()
+        }
+        # fmt: on
 
     if is_dataclass(cls):
-        return {f.name: f.type for f in fields(cls)}
+        return {field.name: field.type for field in fields(cls)}
 
     return _get_annotations(cls)
 
@@ -152,7 +160,10 @@ def is_basemodel(cls_or_obj: Any, /) -> bool:
         ``False`` otherwise, including dataclasses of Pydantic,
         because they do not inherit ``BaseModel``.
     """
-    cls = cls_or_obj if isinstance(cls_or_obj, type) else type(cls_or_obj)
+    if isinstance(cls_or_obj, type):
+        cls: Any = cls_or_obj
+    else:
+        cls = type(cls_or_obj)  # pyright: ignore
 
     try:
         from pydantic import BaseModel
