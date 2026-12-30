@@ -1,11 +1,15 @@
 # standard library
 from dataclasses import dataclass
 from typing import Annotated as Ann
+from typing import Any
 
 # dependencies
 import pandas as pd
 import typespecs as ts
 from pandas.testing import assert_frame_equal
+from pydantic import BaseModel
+from pytest import raises
+from readonlydict import ReadonlyDict
 
 
 @dataclass
@@ -170,6 +174,82 @@ def test_from_annotated_with_conflict() -> None:
     )
 
 
+def test_from_annotated_with_ref() -> None:
+    @dataclass
+    class WeatherRef:
+        temp: Ann[
+            list[Ann[float, ts.Spec(dtype=ts.ref("dtype"))]],
+            ts.Spec(units=ts.ref("units"), meta={"a": 0, "b": 0}),
+            ts.Spec(meta=ts.ref("meta")),
+        ]
+        units: str = "K"
+        dtype: Any = float
+        meta: Any = None
+
+    # references in the object, not in the class, are used
+    obj = WeatherRef([20.0, 25.0], units="degC", meta={"a": 1})
+    specs = ts.from_annotated(obj, conflict={"meta": "update"})
+    assert specs.loc["temp", "data"] is obj.temp
+    assert specs.loc["temp", "dtype"] is float
+    assert specs.loc["temp", "meta"] == {"a": 1, "b": 0}
+    assert specs.loc["temp", "units"] == "degC"
+
+    specs = ts.from_annotated(obj, data=None, merge=False)
+    assert specs.loc["temp/0", "dtype"] is float
+    assert specs.loc["temp", "units"] == "degC"
+
+    # defaults are used if the class itself is given
+    specs = ts.from_annotated(WeatherRef)
+    assert specs.loc["temp", "data"] is pd.NA
+    assert specs.loc["temp", "units"] == "K"
+
+
+def test_from_annotated_with_ref_in_basemodel() -> None:
+    class WeatherRef(BaseModel):
+        temp: Ann[list[float], ts.Spec(units=ts.ref("units"))]
+        units: str = "K"
+
+    specs = ts.from_annotated(WeatherRef(temp=[20.0], units="degC"))
+    assert specs.loc["temp", "units"] == "degC"
+
+
+def test_from_annotated_with_ref_in_containers() -> None:
+    fixed = {"units": ["K"]}
+
+    @dataclass
+    class WeatherRef:
+        temp: Ann[
+            Any,
+            ts.Spec(
+                fixed=fixed,
+                dict={"units": ts.ref("units")},
+                nested=ReadonlyDict(units=("K", [ts.ref("units")])),
+            ),
+        ]
+        units: str = "K"
+
+    # references in the data are not replaced
+    data = {"units": ts.ref("units")}
+    specs = ts.from_annotated(WeatherRef(data, units="degC"))
+    assert specs.loc["temp", "data"] is data
+    assert data == {"units": ts.ref("units")}
+
+    assert specs.loc["temp", "fixed"] is fixed
+    assert specs.loc["temp", "dict"] == {"units": "degC"}
+    assert specs.loc["temp", "nested"] == ReadonlyDict(units=("K", ["degC"]))
+    assert isinstance(specs.loc["temp", "nested"], ReadonlyDict)
+
+
+def test_from_annotated_with_ref_to_missing_attribute() -> None:
+    @dataclass
+    class WeatherRef:
+        temp: Ann[list[float], ts.Spec(units=ts.ref("unit"))]
+        units: str = "K"
+
+    with raises(AttributeError, match="unit"):
+        ts.from_annotated(WeatherRef([20.0]))
+
+
 def test_from_annotation() -> None:
     specs = pd.DataFrame(
         data={
@@ -192,6 +272,11 @@ def test_from_annotation() -> None:
         specs,
         check_exact=True,
     )
+
+
+def test_from_annotation_with_ref() -> None:
+    specs = ts.from_annotation(Ann[float, ts.Spec(units=ts.ref("units"))])
+    assert specs.loc["root", "units"] == ts.ref("units")
 
 
 def test_from_annotation_with_default() -> None:

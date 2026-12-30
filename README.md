@@ -148,6 +148,36 @@ wind      data       [5.0, 10.0]  <class 'float'>         Wind speed    list[flo
 loc       info             Tokyo             <NA>  Observed location  <class 'str'>   <NA>
 ```
 
+### Handling References to Attributes
+
+You can refer to an attribute (e.g., a field) of the object in a type specification using [`typespecs.ref(name)`](https://astropenguin.github.io/typespecs/_apidoc/typespecs.html#typespecs.ref).
+This is useful when you want to change metadata for each object.
+References in a dictionary, list, or tuple are also replaced by the attributes.
+
+```python
+@dataclass
+class Weather:
+    temp: Ann[list[float], ts.Spec(name="Temperature", units=ts.ref("temp_units"))]
+    wind: Ann[list[float], ts.Spec(name="Wind speed", units=ts.ref("wind_units"))]
+    temp_units: str = "K"
+    wind_units: str = "m/s"
+
+
+weather = Weather([0.0, 7.0], [5.0, 10.0], temp_units="degC")
+specs = ts.from_annotated(weather)
+print(specs)
+```
+```
+                   data         name           type units
+temp         [0.0, 7.0]  Temperature    list[float]  degC
+wind        [5.0, 10.0]   Wind speed    list[float]   m/s
+temp_units         degC         <NA>  <class 'str'>  <NA>
+wind_units          m/s         <NA>  <class 'str'>  <NA>
+```
+
+`AttributeError` is raised if the object does not have the attribute.
+Note that references are not replaced in `from_annotation` and `from_annotations`, because there are no objects to refer to.
+
 ### Handling Missing Values
 
 By default, missing metadata is filled with `pandas.NA` in a specification DataFrame.

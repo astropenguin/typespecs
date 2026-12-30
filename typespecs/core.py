@@ -7,11 +7,14 @@ __all__ = [
     "from_annotated",
     "from_annotation",
     "from_annotations",
+    "ref",
 ]
 
 # standard library
 from collections.abc import Hashable, Iterable, Iterator, Mapping
+from dataclasses import dataclass
 from enum import Enum, auto
+from operator import is_not
 from typing import TYPE_CHECKING, Annotated, Any, NotRequired, Self, TypeVar, overload
 
 # dependencies
@@ -144,6 +147,14 @@ class Spec(ReadonlyDict[Hashable, Any]):
         def __or__(self, other: Mapping[TKey, Any], /) -> Self: ...
 
 
+@dataclass(frozen=True)
+class Ref:
+    """Reference to an attribute of an object (see ``ref`` for details)."""
+
+    name: str
+    """Name of the attribute."""
+
+
 def from_annotated(
     obj: Any,
     /,
@@ -183,6 +194,10 @@ def from_annotated(
     Returns:
         Created specification DataFrame.
 
+    Raises:
+        AttributeError: Raised if the object does not have an attribute
+            referred to by ``ref``.
+
     Note:
         If the given object has a ``__typespecs_config__`` attribute,
         the configuration settings defined in it will take precedence
@@ -203,20 +218,27 @@ def from_annotated(
         annotations: dict[str, Any] = {}
 
         for index, annotation in get_annotations(obj).items():
-            spec = Spec({data: getattr(obj, index, pd.NA)})
+            # refer to the data so that references in them are not replaced
+            spec = Spec({data: Ref(index) if hasattr(obj, index) else pd.NA})
             annotations[index] = Annotated[annotation, spec]
 
     annotations.pop("__typespecs_config__", None)
+    specs: list[dict[Hashable, Any]] = []
 
-    return from_annotations(
-        annotations,
-        conflict=conflict,
-        default=default,
-        depth=depth,
-        merge=merge,
-        separator=separator,
-        type=type,
-    )
+    for index, annotation in annotations.items():
+        specs.extend(
+            pre(
+                annotation,
+                conflict=conflict,
+                depth=depth,
+                index=index,
+                merge=merge,
+                owner=obj,
+                type=type,
+            )
+        )
+
+    return post(specs, default=default, separator=separator)
 
 
 def from_annotation(
@@ -323,12 +345,34 @@ def from_annotations(
     return post(specs, default=default, separator=separator)
 
 
+def ref(name: str, /) -> Any:
+    """Return a reference to an attribute of an object with annotations.
+
+    If it is used as a value of a type specification, it is replaced
+    by the attribute (e.g., a field) of the object given to ``from_annotated``.
+    That in a dictionary, list, or tuple (including nested ones) is also replaced.
+
+    Args:
+        name: Name of the attribute.
+
+    Returns:
+        Reference to the attribute.
+
+    Note:
+        References are replaced before conflicts between metadata are resolved.
+        They are left as they are in ``from_annotation`` and ``from_annotations``,
+        because there are no objects to refer to.
+    """
+    return Ref(name)
+
+
 def find(
     annotation: Any,
     /,
     *,
     depth: int | None = None,
     indices: tuple[Hashable, ...] = ("root",),
+    owner: Any = None,
     type: str | None = "type",
 ) -> Iterator[dict[Hashable, Any]]:
     """Find all type specifications (with indices) in given annotation.
@@ -338,6 +382,8 @@ def find(
         depth: Maximum depth of sub-annotations to search.
             If it is ``None``, all sub-annotations will be searched.
         indices: Indices of the annotation.
+        owner: Object that references in the type specifications refer to.
+            If it is ``None``, they are left as they are.
         type: Key for the metadata-stripped annotations.
             If it is ``None``, they will not be included.
 
@@ -358,7 +404,7 @@ def find(
         yield {
             Consts.INDICES: (*indices, float("inf"), order),
             **{
-                key: itself if val is Consts.ITSELF else val
+                key: itself if val is Consts.ITSELF else resolve(val, owner)
                 for key, val in spec.items()
             },
         }
@@ -369,6 +415,7 @@ def find(
                 subann,
                 depth=None if depth is None else depth - 1,
                 indices=(*indices, order),
+                owner=owner,
                 type=type,
             )
 
@@ -380,6 +427,7 @@ def pre(
     depth: int | None = None,
     index: str = "root",
     merge: bool = True,
+    owner: Any = None,
     type: str | None = "type",
 ) -> list[dict[Hashable, Any]]:
     """Create a list of type specifications (with indices) from given annotation.
@@ -393,6 +441,8 @@ def pre(
         index: Root index of the annotation.
         merge: Whether to merge all sub-annotations into a single dictionary.
             If it is ``False``, each sub-annotation will have its own dictionary.
+        owner: Object that references in the type specifications refer to.
+            If it is ``None``, they are left as they are.
         type: Key for the metadata-stripped annotations.
             If it is ``None``, they will not be included.
 
@@ -407,7 +457,7 @@ def pre(
 
     # merge order: sub-annotations (in definition order), then their parent
     specs = sort(
-        find(annotation, depth=depth, indices=(index,), type=type),
+        find(annotation, depth=depth, indices=(index,), owner=owner, type=type),
         Consts.INDICES,
     )
 
@@ -462,3 +512,40 @@ def key_of(indices: tuple[Hashable, ...], /) -> tuple[Hashable, ...]:
         Indices before the infinity.
     """
     return indices[: indices.index(float("inf"))]
+
+
+def resolve(value: Any, owner: Any, /) -> Any:
+    """Replace references in given value by the attributes of given object.
+
+    Args:
+        value: Value of a type specification.
+        owner: Object that the references refer to.
+            If it is ``None``, the references are left as they are.
+
+    Returns:
+        Attribute of the object if the value is a reference.
+        If the value is a dictionary, list, or tuple that has references,
+        a new one of the same type with the references replaced.
+        Otherwise, the value as is.
+
+    Raises:
+        AttributeError: Raised if the object does not have the attribute.
+    """
+    if owner is None:
+        return value
+
+    if isinstance(value, Ref):
+        return getattr(owner, value.name)
+
+    # subclasses are not supported because they may not be created in the same way
+    if type(value) in (dict, ReadonlyDict):
+        new = {key: resolve(val, owner) for key, val in value.items()}
+        changed = any(new[key] is not val for key, val in value.items())
+        return type(value)(new) if changed else value
+
+    if type(value) in (list, tuple):
+        new = [resolve(val, owner) for val in value]
+        changed = any(map(is_not, new, value))
+        return type(value)(new) if changed else value
+
+    return value
