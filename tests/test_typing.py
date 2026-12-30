@@ -26,33 +26,38 @@ class OrdinaryClass:
 
 @dataclass
 class StandardDataclass:
-    """Standard dataclass with an annotation that is not a field."""
+    """Standard dataclass with annotations that are not fields (c and d)."""
 
     a: Annotated[int, "StandardDataclass"]
     b: Annotated[int, "StandardDataclass"]
     c: ClassVar[Annotated[int, "StandardDataclass"]] = 0
+    d: InitVar[Annotated[int, "StandardDataclass"]]
+    e: Annotated[int, "StandardDataclass"] = field(init=False)
+
+    def __post_init__(self, d: int) -> None:
+        self.e = d
 
 
 @pydantic_dataclass
 class PydanticDataclass:
-    """Dataclass of Pydantic with an annotation that is not a field."""
+    """Dataclass of Pydantic with annotations that are not fields (c and d)."""
 
     a: Annotated[int, "PydanticDataclass"]
     b: Annotated[int, "PydanticDataclass"]
     c: ClassVar[Annotated[int, "PydanticDataclass"]] = 0
+    d: InitVar[Annotated[int, "PydanticDataclass"]]
+    e: Annotated[int, "PydanticDataclass"] = field(init=False)
+
+    def __post_init__(self, d: int) -> None:
+        self.e = d
 
 
 class PydanticModel(BaseModel):
-    """Pydantic model with an annotation that is not a field."""
+    """Pydantic model with an annotation that is not a field (c)."""
 
     a: Annotated[int, "PydanticModel"]
     b: Annotated[int, "PydanticModel"]
     c: ClassVar[Annotated[int, "PydanticModel"]] = 0
-
-
-def identity(cls: Any, /) -> Any:
-    """Return given class as is (i.e., decorator that does nothing)."""
-    return cls
 
 
 def test_del_metadata() -> None:
@@ -64,53 +69,58 @@ def test_del_metadata() -> None:
 
 
 def test_get_annotations() -> None:
+    class Child(OrdinaryClass):
+        b: Annotated[int, "Child"]
+
     assert get_annotations(int) == {}
     assert get_annotations(type("Test", (), {})()) == {}
     assert get_annotations(TypedDict("Test", {"_": int})) == {"_": int}
 
-
-def test_get_annotations_with_plain_class() -> None:
-    class Child(OrdinaryClass):
-        b: Annotated[int, "Child"]
-
+    # inherited annotations must not be included
     assert get_annotations(Child) == {"b": Annotated[int, "Child"]}
     assert get_annotations(Child()) == {"b": Annotated[int, "Child"]}
 
 
-@pytest.mark.parametrize(
-    ("parent", "decorator"),
-    [
-        (StandardDataclass, dataclass),
-        (StandardDataclass, pydantic_dataclass),
-        (PydanticDataclass, dataclass),
-        (PydanticDataclass, pydantic_dataclass),
-        (PydanticModel, identity),
-    ],
-)
-def test_get_annotations_with_inheritance(parent: Any, decorator: Any) -> None:
+@pytest.mark.parametrize("parent", [StandardDataclass, PydanticDataclass])
+@pytest.mark.parametrize("decorator", [dataclass, pydantic_dataclass])
+def test_get_annotations_with_dataclass(parent: Any, decorator: Any) -> None:
     @decorator
     class Child(parent):
         b: Annotated[int, "Child"]
-        d: Annotated[int, "Child"]
+        f: Annotated[int, "Child"]
+
+    class Undecorated(parent):
+        pass
 
     expected = {
         "a": Annotated[int, parent.__name__],
+        "b": Annotated[int, "Child"],
+        "e": Annotated[int, parent.__name__],
+        "f": Annotated[int, "Child"],
+    }
+    assert get_annotations(Child) == expected
+    assert get_annotations(Child(a=0, b=1, d=2, f=3)) == expected
+    assert list(get_annotations(Child)) == list(expected)
+    assert get_annotations(Undecorated) == get_annotations(parent)
+
+
+def test_get_annotations_with_basemodel() -> None:
+    class Child(PydanticModel):
+        b: Annotated[int, "Child"]
+        d: Annotated[int, "Child"]
+
+    class Unchanged(PydanticModel):
+        pass
+
+    expected = {
+        "a": Annotated[int, "PydanticModel"],
         "b": Annotated[int, "Child"],
         "d": Annotated[int, "Child"],
     }
     assert get_annotations(Child) == expected
     assert get_annotations(Child(a=0, b=1, d=2)) == expected
     assert list(get_annotations(Child)) == list(expected)
-
-
-@pytest.mark.parametrize(
-    "parent", [StandardDataclass, PydanticDataclass, PydanticModel]
-)
-def test_get_annotations_without_new_field(parent: Any) -> None:
-    class Child(parent):
-        pass
-
-    assert get_annotations(Child) == get_annotations(parent)
+    assert get_annotations(Unchanged) == get_annotations(PydanticModel)
 
 
 @pytest.mark.parametrize("decorator", [dataclass, pydantic_dataclass])
@@ -131,34 +141,12 @@ def test_get_annotations_with_multiple_dataclasses(decorator: Any) -> None:
     class Child(OrdinaryClass, Left, Right):
         b: Annotated[int, "Child"]
 
-    expected = {f.name: f.type for f in fields(Child)}
-    assert get_annotations(Child) == expected
+    # annotations must be the same as those used for the fields
+    assert get_annotations(Child) == {f.name: f.type for f in fields(Child)}
     assert get_annotations(Child)["a"] == Annotated[int, "Root"]
 
 
-def test_get_annotations_with_init_options() -> None:
-    @dataclass
-    class Child:
-        a: InitVar[Annotated[int, "Child"]]
-        b: Annotated[int, "Child"] = field(init=False)
-
-        def __post_init__(self, a: int) -> None:
-            self.b = a
-
-    @pydantic_dataclass
-    class PydanticChild:
-        a: InitVar[Annotated[int, "Child"]]
-        b: Annotated[int, "Child"] = field(init=False)
-
-        def __post_init__(self, a: int) -> None:
-            self.b = a
-
-    # only fields that have data in the instance must be included
-    assert get_annotations(Child(0)) == {"b": Annotated[int, "Child"]}
-    assert get_annotations(PydanticChild(0)) == {"b": Annotated[int, "Child"]}
-
-
-def test_get_annotations_with_multiple_models() -> None:
+def test_get_annotations_with_multiple_basemodels() -> None:
     class Root(BaseModel):
         a: Annotated[int, "Root", Field(ge=0)]
 
@@ -171,7 +159,7 @@ def test_get_annotations_with_multiple_models() -> None:
     class Child(OrdinaryClass, Left, Right):
         b: Annotated[int, "Child"]
 
-    # metadata must come from the annotation used for the validation
+    # annotations must be the same as those used for the validation
     assert Child(a=0, b=0).a == 0
     assert get_metadata(get_annotations(Child)["a"], type=str) == ["Root"]
 
