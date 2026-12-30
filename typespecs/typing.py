@@ -2,15 +2,16 @@
 
 __all__ = [
     "del_metadata",
-    "get_annotation",
     "get_annotations",
     "get_metadata",
     "get_subannotations",
     "has_metadata",
+    "is_basemodel",
     "is_literal",
 ]
 
 # standard library
+from dataclasses import fields, is_dataclass
 from typing import (
     Annotated,
     Any,
@@ -21,7 +22,6 @@ from typing import (
     get_origin,
     overload,
 )
-from warnings import warn
 
 # dependencies
 from typing_extensions import get_annotations as _get_annotations
@@ -48,28 +48,6 @@ def del_metadata(annotation: Any, /, *, recursive: bool = False) -> Any:
         return annotation
 
 
-def get_annotation(annotation: Any, /, *, recursive: bool = False) -> Any:
-    """Return metadata-stripped annotation.
-
-    Args:
-        annotation: Annotation to strip metadata from.
-        recursive: Whether to recursively strip metadata of sub-annotations.
-
-    Returns:
-        Metadata-stripped annotation.
-
-    Note:
-        This function will be deprecated in the next major version.
-        Use ``del_metadata`` instead.
-    """
-    warn(
-        "This function will be deprecated in the next major version."
-        "Use ``del_metadata(annotation, recursive=recursive)`` instead.",
-        DeprecationWarning,
-    )
-    return del_metadata(annotation, recursive=recursive)
-
-
 def get_annotations(cls_or_obj: Any, /) -> dict[str, Any]:
     """Return annotations of given class or object.
 
@@ -81,11 +59,40 @@ def get_annotations(cls_or_obj: Any, /) -> dict[str, Any]:
 
     Returns:
         Dictionary of annotations of the class or object.
+        For a Pydantic model or dataclass, it has the annotations of the fields,
+        including the inherited ones. Annotations that are not fields
+        (e.g., ``ClassVar``) are not included.
+        For others, it has the annotations defined in the class itself,
+        and the inherited ones are not included.
+
+    Note:
+        Pydantic models and dataclasses are handled separately because
+        their fields (i.e., annotations) and the data stored in their instances
+        basically correspond one-to-one. As the data include those of the fields
+        inherited from the parent classes, the annotations should include them too.
+        The fields are collected by Pydantic or ``dataclasses``, not by this function,
+        because each has its own rule to choose one from the parent classes
+        in multiple inheritance. This ensures that the metadata come from
+        the same annotations as those used for the fields
+        (e.g., for the validation by Pydantic).
     """
     if isinstance(cls_or_obj, type):
-        return _get_annotations(cls_or_obj)
+        cls: Any = cls_or_obj
     else:
-        return _get_annotations(type(cls_or_obj))
+        cls = type(cls_or_obj)  # pyright: ignore
+
+    if is_basemodel(cls):
+        # fmt: off
+        return {
+            name: field.rebuild_annotation()
+            for name, field in cls.model_fields.items()
+        }
+        # fmt: on
+
+    if is_dataclass(cls):
+        return {field.name: field.type for field in fields(cls)}
+
+    return _get_annotations(cls)
 
 
 @overload
@@ -137,6 +144,33 @@ def has_metadata(annotation: Any, /) -> bool:
         ``True`` if the annotation has metadata. ``False`` otherwise.
     """
     return get_origin(annotation) is Annotated
+
+
+def is_basemodel(cls_or_obj: Any, /) -> bool:
+    """Simply check if given class or object is a Pydantic model.
+
+    Pydantic is not required: if it is not installed,
+    this function always returns ``False``.
+
+    Args:
+        cls_or_obj: Class or object to inspect.
+
+    Returns:
+        ``True`` if it is a subclass or instance of ``BaseModel``.
+        ``False`` otherwise, including dataclasses of Pydantic,
+        because they do not inherit ``BaseModel``.
+    """
+    if isinstance(cls_or_obj, type):
+        cls: Any = cls_or_obj
+    else:
+        cls = type(cls_or_obj)  # pyright: ignore
+
+    try:
+        from pydantic import BaseModel
+    except ImportError:
+        return False
+
+    return issubclass(cls, BaseModel)
 
 
 def is_literal(annotation: Any, /) -> bool:

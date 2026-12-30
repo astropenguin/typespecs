@@ -73,6 +73,17 @@ def test_from_annotated() -> None:
     )
 
 
+def test_from_annotated_with_inheritance() -> None:
+    @dataclass
+    class Child(Weather):
+        loc: Ann[str, ts.Spec(name="Location")]
+
+    specs = ts.from_annotated(Child([20.0], [5.0], "Tokyo"))
+    assert list(specs.index) == ["temp", "wind", "loc"]
+    assert list(specs["data"]) == [[20.0], [5.0], "Tokyo"]
+    assert list(specs["name"]) == ["Temperature", "Wind speed", "Location"]
+
+
 def test_from_annotated_with_default() -> None:
     obj = Weather(temp=[20.0, 25.0], wind=[3.0, 5.0])
     specs = pd.DataFrame(
