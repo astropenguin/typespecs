@@ -1,12 +1,12 @@
 # standard library
-import sys
 from dataclasses import InitVar, dataclass, field, fields
+from sys import modules
 from typing import Annotated, Any, ClassVar, Literal, TypedDict
 
 # dependencies
-import pytest
 from pydantic import BaseModel, Field, ValidationError
 from pydantic.dataclasses import dataclass as pydantic_dataclass
+from pytest import MonkeyPatch, mark, raises
 from typespecs.typing import (
     del_metadata,
     get_annotations,
@@ -81,8 +81,8 @@ def test_get_annotations() -> None:
     assert get_annotations(Child()) == {"b": Annotated[int, "Child"]}
 
 
-@pytest.mark.parametrize("parent", [StandardDataclass, PydanticDataclass])
-@pytest.mark.parametrize("decorator", [dataclass, pydantic_dataclass])
+@mark.parametrize("parent", [StandardDataclass, PydanticDataclass])
+@mark.parametrize("decorator", [dataclass, pydantic_dataclass])
 def test_get_annotations_with_dataclass(parent: Any, decorator: Any) -> None:
     @decorator
     class Child(parent):
@@ -123,7 +123,7 @@ def test_get_annotations_with_basemodel() -> None:
     assert get_annotations(Unchanged) == get_annotations(PydanticModel)
 
 
-@pytest.mark.parametrize("decorator", [dataclass, pydantic_dataclass])
+@mark.parametrize("decorator", [dataclass, pydantic_dataclass])
 def test_get_annotations_with_multiple_dataclasses(decorator: Any) -> None:
     @decorator
     class Root:
@@ -163,7 +163,7 @@ def test_get_annotations_with_multiple_basemodels() -> None:
     assert Child(a=0, b=0).a == 0
     assert get_metadata(get_annotations(Child)["a"], type=str) == ["Root"]
 
-    with pytest.raises(ValidationError):
+    with raises(ValidationError):
         Child(a=-1, b=0)
 
 
@@ -194,9 +194,9 @@ def test_is_basemodel() -> None:
     assert not is_basemodel(0)
 
 
-def test_is_basemodel_without_pydantic(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_is_basemodel_without_pydantic(monkeypatch: MonkeyPatch) -> None:
     # None makes the import of the module fail
-    monkeypatch.setitem(sys.modules, "pydantic", None)
+    monkeypatch.setitem(modules, "pydantic", None)
     assert not is_basemodel(PydanticModel)
     assert not is_basemodel(StandardDataclass)
 
