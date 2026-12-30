@@ -2,7 +2,6 @@
 
 __all__ = [
     "del_metadata",
-    "get_annotation",
     "get_annotations",
     "get_metadata",
     "get_subannotations",
@@ -23,7 +22,6 @@ from typing import (
     get_origin,
     overload,
 )
-from warnings import warn
 
 # dependencies
 from typing_extensions import get_annotations as _get_annotations
@@ -48,28 +46,6 @@ def del_metadata(annotation: Any, /, *, recursive: bool = False) -> Any:
         return get_args(annotation)[0]
     else:
         return annotation
-
-
-def get_annotation(annotation: Any, /, *, recursive: bool = False) -> Any:
-    """Return metadata-stripped annotation.
-
-    Args:
-        annotation: Annotation to strip metadata from.
-        recursive: Whether to recursively strip metadata of sub-annotations.
-
-    Returns:
-        Metadata-stripped annotation.
-
-    Note:
-        This function will be deprecated in the next major version.
-        Use ``del_metadata`` instead.
-    """
-    warn(
-        "This function will be deprecated in the next major version."
-        "Use ``del_metadata(annotation, recursive=recursive)`` instead.",
-        DeprecationWarning,
-    )
-    return del_metadata(annotation, recursive=recursive)
 
 
 def get_annotations(cls_or_obj: Any, /) -> dict[str, Any]:
