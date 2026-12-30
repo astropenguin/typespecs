@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>typespecs.typing module &#8212; Typespecs 12.1.1 documentation</title>
+    <title>typespecs.typing module &#8212; Typespecs 13.0.0 documentation</title>
   
   
   
@@ -37,14 +37,14 @@
   <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
 <link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=c7653e69"></script>
+    <script src="../_static/documentation_options.js?v=efb8cf6f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_apidoc/typespecs.typing';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://astropenguin.github.io/typespecs/_static/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '12.1.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '13.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="12.1.1" />
+  <meta name="docsearch:version" content="13.0.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -422,26 +422,10 @@
                   
   <section id="module-typespecs.typing">
 <span id="typespecs-typing-module"></span><h1>typespecs.typing module<a class="headerlink" href="#module-typespecs.typing" title="Link to this heading">#</a></h1>
+<p>Utilities to inspect annotations and their metadata.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="typespecs.typing.del_metadata">
 <span class="sig-prename descclassname"><span class="pre">typespecs.typing.</span></span><span class="sig-name descname"><span class="pre">del_metadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">annotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">recursive</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="../_modules/typespecs/typing.html#del_metadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#typespecs.typing.del_metadata" title="Link to this definition">#</a></dt>
-<dd><p>Return metadata-stripped annotation.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>annotation</strong> – Annotation to strip metadata from.</p></li>
-<li><p><strong>recursive</strong> – Whether to recursively strip metadata of sub-annotations.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Metadata-stripped annotation.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="typespecs.typing.get_annotation">
-<span class="sig-prename descclassname"><span class="pre">typespecs.typing.</span></span><span class="sig-name descname"><span class="pre">get_annotation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">annotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">recursive</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="../_modules/typespecs/typing.html#get_annotation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#typespecs.typing.get_annotation" title="Link to this definition">#</a></dt>
 <dd><p>Return metadata-stripped annotation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -467,9 +451,29 @@ the annotations from its class rather than the instance itself.</p>
 <dd class="field-odd"><p><strong>cls_or_obj</strong> – Class or object to inspect.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Dictionary of annotations of the class or object.</p>
+<dd class="field-even"><p>Dictionary of annotations of the class or object.
+For a Pydantic model or dataclass, it has the annotations of the fields,
+including the inherited ones. Annotations that are not fields
+(e.g., <code class="docutils literal notranslate"><span class="pre">ClassVar</span></code>) are not included.
+For others, it has the annotations defined in the class itself,
+and the inherited ones are not included.</p>
 </dd>
 </dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Pydantic models and dataclasses are handled separately because
+their fields (i.e., annotations) and the data stored in their instances
+basically correspond one-to-one. As the data include those of the fields
+inherited from the parent classes, the annotations should include them too.
+The fields are collected by Pydantic or <code class="docutils literal notranslate"><span class="pre">dataclasses</span></code>, not by this function,
+because each has its own rule to choose one from the parent classes
+in multiple inheritance. This ensures that the metadata come from
+the same annotations as those used for the fields
+(e.g., for the validation by Pydantic).</p>
+<p>String annotations (e.g., by <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">__future__</span> <span class="pre">import</span> <span class="pre">annotations</span></code>)
+are not evaluated by this function, so metadata in them are not found.
+Those of Pydantic models are found because Pydantic evaluates them.</p>
+</div>
 </dd></dl>
 
 <dl class="py function">
@@ -517,6 +521,24 @@ Otherwise, all metadata will be returned.</p></li>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the annotation has metadata. <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="typespecs.typing.is_basemodel">
+<span class="sig-prename descclassname"><span class="pre">typespecs.typing.</span></span><span class="sig-name descname"><span class="pre">is_basemodel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls_or_obj</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../_modules/typespecs/typing.html#is_basemodel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#typespecs.typing.is_basemodel" title="Link to this definition">#</a></dt>
+<dd><p>Simply check if given class or object is a Pydantic model.</p>
+<p>Pydantic is not required: if it is not installed,
+this function always returns <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cls_or_obj</strong> – Class or object to inspect.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if it is a subclass or instance of <code class="docutils literal notranslate"><span class="pre">BaseModel</span></code>.
+<code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise, including dataclasses of Pydantic,
+because they do not inherit <code class="docutils literal notranslate"><span class="pre">BaseModel</span></code>.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -576,11 +598,11 @@ Otherwise, all metadata will be returned.</p></li>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#typespecs.typing.del_metadata"><code class="docutils literal notranslate"><span class="pre">del_metadata()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#typespecs.typing.get_annotation"><code class="docutils literal notranslate"><span class="pre">get_annotation()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#typespecs.typing.get_annotations"><code class="docutils literal notranslate"><span class="pre">get_annotations()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#typespecs.typing.get_metadata"><code class="docutils literal notranslate"><span class="pre">get_metadata()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#typespecs.typing.get_subannotations"><code class="docutils literal notranslate"><span class="pre">get_subannotations()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#typespecs.typing.has_metadata"><code class="docutils literal notranslate"><span class="pre">has_metadata()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#typespecs.typing.is_basemodel"><code class="docutils literal notranslate"><span class="pre">is_basemodel()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#typespecs.typing.is_literal"><code class="docutils literal notranslate"><span class="pre">is_literal()</span></code></a></li>
 </ul>
   </nav></div>

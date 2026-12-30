@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>typespecs.typing &#8212; Typespecs 12.1.1 documentation</title>
+    <title>typespecs.typing &#8212; Typespecs 13.0.0 documentation</title>
   
   
   
@@ -36,14 +36,14 @@
   <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
 <link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../../_static/documentation_options.js?v=c7653e69"></script>
+    <script src="../../_static/documentation_options.js?v=efb8cf6f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/typespecs/typing';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://astropenguin.github.io/typespecs/_static/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '12.1.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '13.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,7 +53,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="12.1.1" />
+  <meta name="docsearch:version" content="13.0.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -395,17 +395,20 @@
                 <article class="bd-article">
                   
   <h1>Source code for typespecs.typing</h1><div class="highlight"><pre>
-<span></span><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+<span></span><span class="sd">"""Utilities to inspect annotations and their metadata."""</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"del_metadata"</span><span class="p">,</span>
-    <span class="s2">"get_annotation"</span><span class="p">,</span>
     <span class="s2">"get_annotations"</span><span class="p">,</span>
     <span class="s2">"get_metadata"</span><span class="p">,</span>
     <span class="s2">"get_subannotations"</span><span class="p">,</span>
     <span class="s2">"has_metadata"</span><span class="p">,</span>
+    <span class="s2">"is_basemodel"</span><span class="p">,</span>
     <span class="s2">"is_literal"</span><span class="p">,</span>
 <span class="p">]</span>
 
 <span class="c1"># standard library</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">fields</span><span class="p">,</span> <span class="n">is_dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">Annotated</span><span class="p">,</span>
     <span class="n">Any</span><span class="p">,</span>
@@ -416,7 +419,6 @@
     <span class="n">get_origin</span><span class="p">,</span>
     <span class="n">overload</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">warnings</span><span class="w"> </span><span class="kn">import</span> <span class="n">warn</span>
 
 <span class="c1"># dependencies</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_annotations</span> <span class="k">as</span> <span class="n">_get_annotations</span>
@@ -446,27 +448,6 @@
 
 
 
-<div class="viewcode-block" id="get_annotation">
-<a class="viewcode-back" href="../../_apidoc/typespecs.typing.html#typespecs.typing.get_annotation">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">get_annotation</span><span class="p">(</span><span class="n">annotation</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">recursive</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Return metadata-stripped annotation.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        annotation: Annotation to strip metadata from.</span>
-<span class="sd">        recursive: Whether to recursively strip metadata of sub-annotations.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        Metadata-stripped annotation.</span>
-<span class="sd">    """</span>
-    <span class="n">warn</span><span class="p">(</span>
-        <span class="s2">"This function will be deprecated in the next major version."</span>
-        <span class="s2">"Use ``del_metadata(annotation, recursive=recursive)`` instead."</span><span class="p">,</span>
-        <span class="ne">DeprecationWarning</span><span class="p">,</span>
-    <span class="p">)</span>
-    <span class="k">return</span> <span class="n">del_metadata</span><span class="p">(</span><span class="n">annotation</span><span class="p">,</span> <span class="n">recursive</span><span class="o">=</span><span class="n">recursive</span><span class="p">)</span></div>
-
-
-
 <div class="viewcode-block" id="get_annotations">
 <a class="viewcode-back" href="../../_apidoc/typespecs.typing.html#typespecs.typing.get_annotations">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_annotations</span><span class="p">(</span><span class="n">cls_or_obj</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
@@ -480,11 +461,44 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Dictionary of annotations of the class or object.</span>
+<span class="sd">        For a Pydantic model or dataclass, it has the annotations of the fields,</span>
+<span class="sd">        including the inherited ones. Annotations that are not fields</span>
+<span class="sd">        (e.g., ``ClassVar``) are not included.</span>
+<span class="sd">        For others, it has the annotations defined in the class itself,</span>
+<span class="sd">        and the inherited ones are not included.</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        Pydantic models and dataclasses are handled separately because</span>
+<span class="sd">        their fields (i.e., annotations) and the data stored in their instances</span>
+<span class="sd">        basically correspond one-to-one. As the data include those of the fields</span>
+<span class="sd">        inherited from the parent classes, the annotations should include them too.</span>
+<span class="sd">        The fields are collected by Pydantic or ``dataclasses``, not by this function,</span>
+<span class="sd">        because each has its own rule to choose one from the parent classes</span>
+<span class="sd">        in multiple inheritance. This ensures that the metadata come from</span>
+<span class="sd">        the same annotations as those used for the fields</span>
+<span class="sd">        (e.g., for the validation by Pydantic).</span>
+
+<span class="sd">        String annotations (e.g., by ``from __future__ import annotations``)</span>
+<span class="sd">        are not evaluated by this function, so metadata in them are not found.</span>
+<span class="sd">        Those of Pydantic models are found because Pydantic evaluates them.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">cls_or_obj</span><span class="p">,</span> <span class="nb">type</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">_get_annotations</span><span class="p">(</span><span class="n">cls_or_obj</span><span class="p">)</span>
+        <span class="bp">cls</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">cls_or_obj</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">_get_annotations</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">cls_or_obj</span><span class="p">))</span></div>
+        <span class="bp">cls</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">cls_or_obj</span><span class="p">)</span>  <span class="c1"># pyright: ignore</span>
+
+    <span class="k">if</span> <span class="n">is_basemodel</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+        <span class="c1"># fmt: off</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="n">name</span><span class="p">:</span> <span class="n">field</span><span class="o">.</span><span class="n">rebuild_annotation</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">field</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">model_fields</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="p">}</span>
+        <span class="c1"># fmt: on</span>
+
+    <span class="k">if</span> <span class="n">is_dataclass</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">field</span><span class="o">.</span><span class="n">type</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">(</span><span class="bp">cls</span><span class="p">)}</span>
+
+    <span class="k">return</span> <span class="n">_get_annotations</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span></div>
 
 
 
@@ -545,6 +559,36 @@
 <span class="sd">        ``True`` if the annotation has metadata. ``False`` otherwise.</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">get_origin</span><span class="p">(</span><span class="n">annotation</span><span class="p">)</span> <span class="ow">is</span> <span class="n">Annotated</span></div>
+
+
+
+<div class="viewcode-block" id="is_basemodel">
+<a class="viewcode-back" href="../../_apidoc/typespecs.typing.html#typespecs.typing.is_basemodel">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_basemodel</span><span class="p">(</span><span class="n">cls_or_obj</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Simply check if given class or object is a Pydantic model.</span>
+
+<span class="sd">    Pydantic is not required: if it is not installed,</span>
+<span class="sd">    this function always returns ``False``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        cls_or_obj: Class or object to inspect.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        ``True`` if it is a subclass or instance of ``BaseModel``.</span>
+<span class="sd">        ``False`` otherwise, including dataclasses of Pydantic,</span>
+<span class="sd">        because they do not inherit ``BaseModel``.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">cls_or_obj</span><span class="p">,</span> <span class="nb">type</span><span class="p">):</span>
+        <span class="bp">cls</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="n">cls_or_obj</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="bp">cls</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">cls_or_obj</span><span class="p">)</span>  <span class="c1"># pyright: ignore</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">return</span> <span class="nb">issubclass</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">BaseModel</span><span class="p">)</span></div>
 
 
 

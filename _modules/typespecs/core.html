@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>typespecs.core &#8212; Typespecs 12.1.1 documentation</title>
+    <title>typespecs.core &#8212; Typespecs 13.0.0 documentation</title>
   
   
   
@@ -36,14 +36,14 @@
   <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
 <link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../../_static/documentation_options.js?v=c7653e69"></script>
+    <script src="../../_static/documentation_options.js?v=efb8cf6f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/typespecs/core';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://astropenguin.github.io/typespecs/_static/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '12.1.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '13.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,7 +53,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="12.1.1" />
+  <meta name="docsearch:version" content="13.0.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -395,7 +395,9 @@
                 <article class="bd-article">
                   
   <h1>Source code for typespecs.core</h1><div class="highlight"><pre>
-<span></span><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+<span></span><span class="sd">"""Core features to create specification DataFrames from annotations."""</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"Config"</span><span class="p">,</span>
     <span class="s2">"Consts"</span><span class="p">,</span>
     <span class="s2">"Spec"</span><span class="p">,</span>
@@ -438,12 +440,24 @@
 <span class="w">    </span><span class="sd">"""Constants for typespecs."""</span>
 
     <span class="n">INDICES</span> <span class="o">=</span> <span class="n">auto</span><span class="p">()</span>
-<span class="w">    </span><span class="sd">"""Key for the indices of a type specification (internal use)."""</span>
+<span class="w">    </span><span class="sd">"""Key for the indices of a type specification (internal use).</span>
+
+<span class="sd">    The indices are a tuple of the root index, the orders of sub-annotations,</span>
+<span class="sd">    infinity, and the order of the type specification in the annotation (if any).</span>
+<span class="sd">    The infinity separates the row from the order, and sorts the annotation</span>
+<span class="sd">    after its sub-annotations.</span>
+<span class="sd">    """</span>
 
     <span class="n">ITSELF</span> <span class="o">=</span> <span class="n">auto</span><span class="p">()</span>
-<span class="w">    </span><span class="sd">"""Sentinel for specifying metadata-stripped annotation itself."""</span>
+<span class="w">    </span><span class="sd">"""Sentinel for specifying metadata-stripped annotation itself.</span>
+
+<span class="sd">    If it is used as a value of a type specification,</span>
+<span class="sd">    it is replaced by the metadata-stripped annotation</span>
+<span class="sd">    that has the type specification.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return ``repr(self)``."""</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&gt;"</span></div>
 
 
@@ -552,7 +566,7 @@
 <span class="w">    </span><span class="sd">"""Create a specification DataFrame from given object with annotations.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        obj: The object to convert.</span>
+<span class="sd">        obj: Object to convert.</span>
 <span class="sd">        conflict: Resolution strategy for conflicts between metadata.</span>
 <span class="sd">            Either a single resolution or a mapping of column names</span>
 <span class="sd">            to resolutions is accepted. As built-in resolutions,</span>
@@ -631,7 +645,7 @@
 <span class="w">    </span><span class="sd">"""Create a specification DataFrame from given annotation.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        obj: The annotation to convert.</span>
+<span class="sd">        obj: Annotation to convert.</span>
 <span class="sd">        conflict: Resolution strategy for conflicts between metadata.</span>
 <span class="sd">            Either a single resolution or a mapping of column names</span>
 <span class="sd">            to resolutions is accepted. As built-in resolutions,</span>
@@ -683,7 +697,7 @@
 <span class="w">    </span><span class="sd">"""Create a specification DataFrame from given annotations.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        obj: The annotations to convert.</span>
+<span class="sd">        obj: Mapping of indices to annotations to convert.</span>
 <span class="sd">        conflict: Resolution strategy for conflicts between metadata.</span>
 <span class="sd">            Either a single resolution or a mapping of column names</span>
 <span class="sd">            to resolutions is accepted. As built-in resolutions,</span>
@@ -732,7 +746,22 @@
     <span class="n">indices</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Hashable</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"root"</span><span class="p">,),</span>
     <span class="nb">type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"type"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="n">Hashable</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">"""Find all type specifications (with indices) in given annotation."""</span>
+<span class="w">    </span><span class="sd">"""Find all type specifications (with indices) in given annotation.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        annotation: Annotation to search.</span>
+<span class="sd">        depth: Maximum depth of sub-annotations to search.</span>
+<span class="sd">            If it is ``None``, all sub-annotations will be searched.</span>
+<span class="sd">        indices: Indices of the annotation.</span>
+<span class="sd">        type: Key for the metadata-stripped annotations.</span>
+<span class="sd">            If it is ``None``, they will not be included.</span>
+
+<span class="sd">    Yields:</span>
+<span class="sd">        Dictionary of each type specification with its indices</span>
+<span class="sd">        (``Consts.INDICES``). For each annotation, a dictionary without</span>
+<span class="sd">        any type specification comes first, so that annotations</span>
+<span class="sd">        without type specifications are also found.</span>
+<span class="sd">    """</span>
     <span class="n">itself</span> <span class="o">=</span> <span class="n">del_metadata</span><span class="p">(</span><span class="n">annotation</span><span class="p">,</span> <span class="n">recursive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">type</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -768,7 +797,25 @@
     <span class="n">merge</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="nb">type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"type"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="n">Hashable</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">"""Create a list of type specifications from given annotation."""</span>
+<span class="w">    </span><span class="sd">"""Create a list of type specifications (with indices) from given annotation.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        annotation: Annotation to convert.</span>
+<span class="sd">        conflict: Resolution strategy for conflicts between metadata.</span>
+<span class="sd">            See ``from_annotation`` for details.</span>
+<span class="sd">        depth: Maximum depth of sub-annotations to search.</span>
+<span class="sd">            If it is ``None``, all sub-annotations will be searched.</span>
+<span class="sd">        index: Root index of the annotation.</span>
+<span class="sd">        merge: Whether to merge all sub-annotations into a single dictionary.</span>
+<span class="sd">            If it is ``False``, each sub-annotation will have its own dictionary.</span>
+<span class="sd">        type: Key for the metadata-stripped annotations.</span>
+<span class="sd">            If it is ``None``, they will not be included.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        List of dictionaries, each of which corresponds to a row</span>
+<span class="sd">        of the specification DataFrame. An annotation comes before</span>
+<span class="sd">        its sub-annotations, while its metadata have priority over theirs.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">to_key</span><span class="p">(</span><span class="n">spec</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Hashable</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Hashable</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
         <span class="k">return</span> <span class="n">key_of</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="n">Consts</span><span class="o">.</span><span class="n">INDICES</span><span class="p">])</span>
@@ -795,7 +842,18 @@
     <span class="n">default</span><span class="p">:</span> <span class="n">Multiple</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">NA</span><span class="p">,</span>
     <span class="n">separator</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"/"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Create a specification DataFrame from given type specifications."""</span>
+<span class="w">    </span><span class="sd">"""Create a specification DataFrame from given type specifications.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        specs: List of type specifications (with indices) created by ``pre``.</span>
+<span class="sd">            The indices are removed from them in-place.</span>
+<span class="sd">        default: Default value for each column.</span>
+<span class="sd">            See ``from_annotation`` for details.</span>
+<span class="sd">        separator: Separator for concatenating root and sub-indices.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Created specification DataFrame, whose columns are sorted by name.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">to_index</span><span class="p">(</span><span class="n">indices</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Hashable</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">separator</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">key_of</span><span class="p">(</span><span class="n">indices</span><span class="p">)))</span>
@@ -810,7 +868,14 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">key_of</span><span class="p">(</span><span class="n">indices</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Hashable</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Hashable</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Return the subset of the given indices that is valid for a key."""</span>
+<span class="w">    </span><span class="sd">"""Return the part of given indices that identifies an annotation.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        indices: Indices of a type specification (see ``Consts.INDICES``).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Indices before the infinity.</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">indices</span><span class="p">[:</span> <span class="n">indices</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">))]</span>
 </pre></div>
 

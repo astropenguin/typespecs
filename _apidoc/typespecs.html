@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>typespecs package &#8212; Typespecs 12.1.1 documentation</title>
+    <title>typespecs package &#8212; Typespecs 13.0.0 documentation</title>
   
   
   
@@ -37,14 +37,14 @@
   <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
 <link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=c7653e69"></script>
+    <script src="../_static/documentation_options.js?v=efb8cf6f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_apidoc/typespecs';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://astropenguin.github.io/typespecs/_static/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '12.1.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '13.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="12.1.1" />
+  <meta name="docsearch:version" content="13.0.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -420,6 +420,7 @@
                   
   <section id="module-typespecs">
 <span id="typespecs-package"></span><h1>typespecs package<a class="headerlink" href="#module-typespecs" title="Link to this heading">#</a></h1>
+<p>Data specifications via type hints.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="typespecs.Config">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">typespecs.</span></span><span class="sig-name descname"><span class="pre">Config</span></span><a class="reference internal" href="../_modules/typespecs/core.html#Config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#typespecs.Config" title="Link to this definition">#</a></dt>
@@ -494,12 +495,19 @@ If it is <code class="docutils literal notranslate"><span class="pre">None</span
 <dt class="sig sig-object py" id="typespecs.Consts.INDICES">
 <span class="sig-name descname"><span class="pre">INDICES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#typespecs.Consts.INDICES" title="Link to this definition">#</a></dt>
 <dd><p>Key for the indices of a type specification (internal use).</p>
+<p>The indices are a tuple of the root index, the orders of sub-annotations,
+infinity, and the order of the type specification in the annotation (if any).
+The infinity separates the row from the order, and sorts the annotation
+after its sub-annotations.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="typespecs.Consts.ITSELF">
 <span class="sig-name descname"><span class="pre">ITSELF</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#typespecs.Consts.ITSELF" title="Link to this definition">#</a></dt>
 <dd><p>Sentinel for specifying metadata-stripped annotation itself.</p>
+<p>If it is used as a value of a type specification,
+it is replaced by the metadata-stripped annotation
+that has the type specification.</p>
 </dd></dl>
 
 </dd></dl>
@@ -508,6 +516,7 @@ If it is <code class="docutils literal notranslate"><span class="pre">None</span
 <dt class="sig sig-object py" id="typespecs.ITSELF">
 <span class="sig-prename descclassname"><span class="pre">typespecs.</span></span><span class="sig-name descname"><span class="pre">ITSELF</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;ITSELF&gt;</span></span><a class="headerlink" href="#typespecs.ITSELF" title="Link to this definition">#</a></dt>
 <dd><p>Sentinel for specifying metadata-stripped annotation itself.</p>
+<p>Alias of <code class="docutils literal notranslate"><span class="pre">Consts.ITSELF</span></code>.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -526,7 +535,7 @@ It is intended to distinguish a type specification from other type metadata.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> – The object to convert.</p></li>
+<li><p><strong>obj</strong> – Object to convert.</p></li>
 <li><p><strong>conflict</strong> – Resolution strategy for conflicts between metadata.
 Either a single resolution or a mapping of column names
 to resolutions is accepted. As built-in resolutions,
@@ -568,7 +577,7 @@ over the arguments passed to this function.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> – The annotation to convert.</p></li>
+<li><p><strong>obj</strong> – Annotation to convert.</p></li>
 <li><p><strong>conflict</strong> – Resolution strategy for conflicts between metadata.
 Either a single resolution or a mapping of column names
 to resolutions is accepted. As built-in resolutions,
@@ -603,7 +612,7 @@ If it is <code class="docutils literal notranslate"><span class="pre">None</span
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>obj</strong> – The annotations to convert.</p></li>
+<li><p><strong>obj</strong> – Mapping of indices to annotations to convert.</p></li>
 <li><p><strong>conflict</strong> – Resolution strategy for conflicts between metadata.
 Either a single resolution or a mapping of column names
 to resolutions is accepted. As built-in resolutions,
@@ -653,11 +662,11 @@ If it is <code class="docutils literal notranslate"><span class="pre">None</span
 </li>
 <li class="toctree-l1"><a class="reference internal" href="typespecs.typing.html">typespecs.typing module</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="typespecs.typing.html#typespecs.typing.del_metadata"><code class="docutils literal notranslate"><span class="pre">del_metadata()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="typespecs.typing.html#typespecs.typing.get_annotation"><code class="docutils literal notranslate"><span class="pre">get_annotation()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="typespecs.typing.html#typespecs.typing.get_annotations"><code class="docutils literal notranslate"><span class="pre">get_annotations()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="typespecs.typing.html#typespecs.typing.get_metadata"><code class="docutils literal notranslate"><span class="pre">get_metadata()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="typespecs.typing.html#typespecs.typing.get_subannotations"><code class="docutils literal notranslate"><span class="pre">get_subannotations()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="typespecs.typing.html#typespecs.typing.has_metadata"><code class="docutils literal notranslate"><span class="pre">has_metadata()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="typespecs.typing.html#typespecs.typing.is_basemodel"><code class="docutils literal notranslate"><span class="pre">is_basemodel()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="typespecs.typing.html#typespecs.typing.is_literal"><code class="docutils literal notranslate"><span class="pre">is_literal()</span></code></a></li>
 </ul>
 </li>

@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Typespecs &#8212; Typespecs 13.0.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+  
+  
+  <script defer src="_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="_static/documentation_options.js?v=efb8cf6f"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://astropenguin.github.io/typespecs/_static/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '13.0.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="typespecs package" href="_apidoc/typespecs.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="13.0.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Typespecs</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="_apidoc/typespecs.html">
+    Package guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/astropenguin/typespecs" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="_apidoc/typespecs.html">
+    Package guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Documentation version: Choose version"
+  >
+    Choose version  <!-- this text may get changed later by JavaScript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by JavaScript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/astropenguin/typespecs" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="typespecs">
+<h1>Typespecs<a class="headerlink" href="#typespecs" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://pypi.org/project/typespecs/"><img alt="Release" src="https://img.shields.io/pypi/v/typespecs?label=Release&amp;color=cornflowerblue&amp;style=flat-square" /></a>
+<a class="reference external" href="https://pypi.org/project/typespecs/"><img alt="Python" src="https://img.shields.io/pypi/pyversions/typespecs?label=Python&amp;color=cornflowerblue&amp;style=flat-square" /></a>
+<a class="reference external" href="https://pepy.tech/project/typespecs"><img alt="Downloads" src="https://img.shields.io/pypi/dm/typespecs?label=Downloads&amp;color=cornflowerblue&amp;style=flat-square" /></a>
+<a class="reference external" href="https://doi.org/10.5281/zenodo.17681195"><img alt="DOI" src="https://img.shields.io/badge/DOI-10.5281/zenodo.17681195-cornflowerblue?style=flat-square" /></a>
+<a class="reference external" href="https://github.com/astropenguin/typespecs/actions"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/astropenguin/typespecs/tests.yaml?label=Tests&amp;style=flat-square" /></a></p>
+<p>Data specifications via type hints</p>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<p><strong>Typespecs</strong> is a lightweight Python library that leverages <a class="reference external" href="https://docs.python.org/3.14/library/typing.html#typing.Annotated"><code class="docutils literal notranslate"><span class="pre">typing.Annotated</span></code></a> to manage metadata (category, description, units, …) within the type hints of your data structures.
+It offers a dedicated read-only dictionary called a <strong>type specification</strong> to attach your metadata to your type hints.
+This approach keeps your code clean and seamlessly coexists with other <code class="docutils literal notranslate"><span class="pre">Annotated</span></code>-based libraries such as <a class="reference external" href="https://pydantic.dev/">Pydantic</a>.
+Finally, the attached metadata can be extracted and aggregated into a <a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html"><code class="docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a> object called a <strong>specification DataFrame</strong>, making it easier to manage it using the rich PyData ecosystem.</p>
+</section>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>typespecs
+</pre></div>
+</div>
+</section>
+<section id="basic-usage">
+<h2>Basic Usage<a class="headerlink" href="#basic-usage" title="Link to this heading">#</a></h2>
+<p>You can create and attach a type specification, <a class="reference external" href="https://astropenguin.github.io/typespecs/_apidoc/typespecs.html#typespecs.Spec"><code class="docutils literal notranslate"><span class="pre">typespecs.Spec(key=value,</span> <span class="pre">...)</span></code></a>, to a type hint of your data structure such as <a class="reference external" href="https://docs.python.org/3.14/library/dataclasses.html">Python’s Data Classes</a> and <a class="reference external" href="https://pydantic.dev/docs/validation/latest/concepts/models/">Pydantic models</a>.
+The <code class="docutils literal notranslate"><span class="pre">Spec</span></code> object acts as a read-only dictionary, ensuring your metadata remains immutable and safe from runtime modifications.
+Once your data structure is defined, use <a class="reference external" href="https://astropenguin.github.io/typespecs/_apidoc/typespecs.html#typespecs.from_annotated"><code class="docutils literal notranslate"><span class="pre">typespecs.from_annotated(obj)</span></code></a> to extract and aggregate the attached metadata into a specification DataFrame.
+By default, the actual data and the metadata-stripped type hints will also be stored in the <code class="docutils literal notranslate"><span class="pre">data</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> columns, respectively (you can control this behavior using the <code class="docutils literal notranslate"><span class="pre">data</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> parameters in <code class="docutils literal notranslate"><span class="pre">from_annotated</span></code>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">typespecs</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ts</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span> <span class="k">as</span> <span class="n">Ann</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">TypeVar</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Weather</span><span class="p">:</span>
+    <span class="n">temp</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"data"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Temperature"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"K"</span><span class="p">)]</span>
+    <span class="n">wind</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"data"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Wind speed"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"m/s"</span><span class="p">)]</span>
+    <span class="n">loc</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"info"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Observed location"</span><span class="p">)]</span>
+
+
+<span class="n">weather</span> <span class="o">=</span> <span class="n">Weather</span><span class="p">([</span><span class="mf">273.15</span><span class="p">,</span> <span class="mf">280.15</span><span class="p">],</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">],</span> <span class="s2">"Tokyo"</span><span class="p">)</span>
+<span class="n">specs</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">from_annotated</span><span class="p">(</span><span class="n">weather</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">specs</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>      category              data               name           type  units
+temp      data  [273.15, 280.15]        Temperature    list[float]      K
+wind      data       [5.0, 10.0]         Wind speed    list[float]    m/s
+loc       info             Tokyo  Observed location  &lt;class 'str'&gt;   &lt;NA&gt;
+</pre></div>
+</div>
+<p>You can attach multiple <code class="docutils literal notranslate"><span class="pre">Spec</span></code> objects to a single type hint.
+If metadata conflicts between them, the last one will take precedence (you can control this behavior using the <code class="docutils literal notranslate"><span class="pre">conflict</span></code> parameters in <code class="docutils literal notranslate"><span class="pre">from_annotated</span></code>; see also <a class="reference internal" href="#handling-metadata-conflicts"><span class="xref myst">Handling Metadata Conflicts</span></a>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Temp</span> <span class="o">=</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"data"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Temperature"</span><span class="p">)]</span>
+<span class="n">Wind</span> <span class="o">=</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"data"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Wind speed"</span><span class="p">)]</span>
+<span class="n">Loc</span> <span class="o">=</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"info"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Observed Location"</span><span class="p">)]</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Weather</span><span class="p">:</span>
+    <span class="n">temp</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="n">Temp</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">units</span><span class="o">=</span><span class="s2">"K"</span><span class="p">)]</span>
+    <span class="n">wind</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="n">Wind</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">units</span><span class="o">=</span><span class="s2">"m/s"</span><span class="p">)]</span>
+    <span class="n">loc</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="n">Loc</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"City"</span><span class="p">)]</span>
+
+
+<span class="n">weather</span> <span class="o">=</span> <span class="n">Weather</span><span class="p">([</span><span class="mf">273.15</span><span class="p">,</span> <span class="mf">280.15</span><span class="p">],</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">],</span> <span class="s2">"Tokyo"</span><span class="p">)</span>
+<span class="n">specs</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">from_annotated</span><span class="p">(</span><span class="n">weather</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">specs</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>      category              data         name           type  units
+temp      data  [273.15, 280.15]  Temperature    list[float]      K
+wind      data       [5.0, 10.0]   Wind speed    list[float]    m/s
+loc       info             Tokyo         City  &lt;class 'str'&gt;   &lt;NA&gt;
+</pre></div>
+</div>
+</section>
+<section id="advanced-usage">
+<h2>Advanced Usage<a class="headerlink" href="#advanced-usage" title="Link to this heading">#</a></h2>
+<section id="handling-nested-types">
+<h3>Handling Nested Types<a class="headerlink" href="#handling-nested-types" title="Link to this heading">#</a></h3>
+<p>Typespecs simplifies working with nested types.
+By default, the metadata attached to nested types will be merged into a single parent row.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Float</span> <span class="o">=</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="s2">"f8"</span><span class="p">)]</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Weather</span><span class="p">:</span>
+    <span class="n">temp</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Float</span><span class="p">],</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"data"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Temperature"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"K"</span><span class="p">)]</span>
+    <span class="n">wind</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Float</span><span class="p">],</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"data"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Wind speed"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"m/s"</span><span class="p">)]</span>
+    <span class="n">loc</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"info"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Observed location"</span><span class="p">)]</span>
+
+
+<span class="n">weather</span> <span class="o">=</span> <span class="n">Weather</span><span class="p">([</span><span class="mf">273.15</span><span class="p">,</span> <span class="mf">280.15</span><span class="p">],</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">],</span> <span class="s2">"Tokyo"</span><span class="p">)</span>
+<span class="n">specs</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">from_annotated</span><span class="p">(</span><span class="n">weather</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">specs</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>      category              data  dtype               name           type  units
+temp      data  [273.15, 280.15]     f8        Temperature    list[float]      K
+wind      data       [5.0, 10.0]     f8         Wind speed    list[float]    m/s
+loc       info             Tokyo   &lt;NA&gt;  Observed location  &lt;class 'str'&gt;   &lt;NA&gt;
+</pre></div>
+</div>
+<p>You can disable this merging behavior using <code class="docutils literal notranslate"><span class="pre">merge=False</span></code> in <code class="docutils literal notranslate"><span class="pre">from_annotated</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">specs</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">from_annotated</span><span class="p">(</span><span class="n">weather</span><span class="p">,</span> <span class="n">merge</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">specs</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>        category              data  dtype               name             type  units
+temp        data  [273.15, 280.15]   &lt;NA&gt;        Temperature      list[float]      K
+temp/0      &lt;NA&gt;              &lt;NA&gt;     f8               &lt;NA&gt;  &lt;class 'float'&gt;   &lt;NA&gt;
+wind        data       [5.0, 10.0]   &lt;NA&gt;         Wind speed      list[float]    m/s
+wind/0      &lt;NA&gt;              &lt;NA&gt;     f8               &lt;NA&gt;  &lt;class 'float'&gt;   &lt;NA&gt;
+loc         info             Tokyo   &lt;NA&gt;  Observed location    &lt;class 'str'&gt;   &lt;NA&gt;
+</pre></div>
+</div>
+<p>Finally, you can include the nested type itself as part of the metadata using the special <code class="docutils literal notranslate"><span class="pre">typespecs.ITSELF</span></code> object.
+This is useful when you want to handle the inner type alongside other metadata within the specification DataFrame.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Dtype</span> <span class="o">=</span> <span class="n">Ann</span><span class="p">[</span><span class="n">TypeVar</span><span class="p">(</span><span class="s2">"T"</span><span class="p">),</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">ts</span><span class="o">.</span><span class="n">ITSELF</span><span class="p">)]</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Weather</span><span class="p">:</span>
+    <span class="n">temp</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Dtype</span><span class="p">[</span><span class="nb">float</span><span class="p">]],</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"data"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Temperature"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"K"</span><span class="p">)]</span>
+    <span class="n">wind</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Dtype</span><span class="p">[</span><span class="nb">float</span><span class="p">]],</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"data"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Wind speed"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"m/s"</span><span class="p">)]</span>
+    <span class="n">loc</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"info"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Observed location"</span><span class="p">)]</span>
+
+
+<span class="n">weather</span> <span class="o">=</span> <span class="n">Weather</span><span class="p">([</span><span class="mf">273.15</span><span class="p">,</span> <span class="mf">280.15</span><span class="p">],</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">],</span> <span class="s2">"Tokyo"</span><span class="p">)</span>
+<span class="n">specs</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">from_annotated</span><span class="p">(</span><span class="n">weather</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">specs</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>      category              data            dtype               name           type  units
+temp      data  [273.15, 280.15]  &lt;class 'float'&gt;        Temperature    list[float]      K
+wind      data       [5.0, 10.0]  &lt;class 'float'&gt;         Wind speed    list[float]    m/s
+loc       info             Tokyo             &lt;NA&gt;  Observed location  &lt;class 'str'&gt;   &lt;NA&gt;
+</pre></div>
+</div>
+</section>
+<section id="handling-missing-values">
+<h3>Handling Missing Values<a class="headerlink" href="#handling-missing-values" title="Link to this heading">#</a></h3>
+<p>By default, missing metadata is filled with <code class="docutils literal notranslate"><span class="pre">pandas.NA</span></code> in a specification DataFrame.
+You can pass custom fallback values by using the <code class="docutils literal notranslate"><span class="pre">default</span></code> parameter in <code class="docutils literal notranslate"><span class="pre">from_annotated</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">specs</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">from_annotated</span><span class="p">(</span><span class="n">weather</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">{</span><span class="s2">"dtype"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"units"</span><span class="p">:</span> <span class="s2">"1"</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">specs</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>      category              data            dtype               name           type  units
+temp      data  [273.15, 280.15]  &lt;class 'float'&gt;        Temperature    list[float]      K
+wind      data       [5.0, 10.0]  &lt;class 'float'&gt;         Wind speed    list[float]    m/s
+loc       info             Tokyo             None  Observed location  &lt;class 'str'&gt;      1
+</pre></div>
+</div>
+</section>
+<section id="handling-metadata-conflicts">
+<h3>Handling Metadata Conflicts<a class="headerlink" href="#handling-metadata-conflicts" title="Link to this heading">#</a></h3>
+<p>When multiple <code class="docutils literal notranslate"><span class="pre">Spec</span></code> objects define the same key (either stacked on a single type hint or across nested types), the default behavior is to override the older value with the newer one.
+You can customize this conflict resolution strategy using the <code class="docutils literal notranslate"><span class="pre">conflict</span></code> parameter in <code class="docutils literal notranslate"><span class="pre">from_annotated</span></code>.
+For example, passing <code class="docutils literal notranslate"><span class="pre">&quot;update&quot;</span></code> instead of <code class="docutils literal notranslate"><span class="pre">&quot;override&quot;</span></code> allows you to cleanly merge dictionary-like metadata.
+You can also pass a custom callable to handle more complex conflict resolutions.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Temp</span> <span class="o">=</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">"sensor"</span><span class="p">:</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"active"</span><span class="p">})]</span>
+<span class="n">Wind</span> <span class="o">=</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">"sensor"</span><span class="p">:</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"active"</span><span class="p">})]</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Weather</span><span class="p">:</span>
+    <span class="n">temp</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="n">Temp</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">"sensor"</span><span class="p">:</span> <span class="s2">"B"</span><span class="p">})]</span>
+    <span class="n">wind</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="n">Wind</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">"sensor"</span><span class="p">:</span> <span class="s2">"B"</span><span class="p">})]</span>
+
+
+<span class="n">weather</span> <span class="o">=</span> <span class="n">Weather</span><span class="p">([</span><span class="mf">273.15</span><span class="p">,</span> <span class="mf">280.15</span><span class="p">],</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">])</span>
+<span class="n">specs</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">from_annotated</span><span class="p">(</span><span class="n">weather</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">specs</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>                <span class="n">attrs</span>              <span class="n">data</span>         <span class="nb">type</span>
+<span class="n">temp</span>  <span class="p">{</span><span class="s1">'sensor'</span><span class="p">:</span> <span class="s1">'B'</span><span class="p">}</span>  <span class="p">[</span><span class="mf">273.15</span><span class="p">,</span> <span class="mf">280.15</span><span class="p">]</span>  <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
+<span class="n">wind</span>  <span class="p">{</span><span class="s1">'sensor'</span><span class="p">:</span> <span class="s1">'B'</span><span class="p">}</span>       <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">]</span>  <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">specs</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">from_annotated</span><span class="p">(</span><span class="n">weather</span><span class="p">,</span> <span class="n">conflict</span><span class="o">=</span><span class="p">{</span><span class="s2">"attrs"</span><span class="p">:</span> <span class="s2">"update"</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">specs</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>                                    <span class="n">attrs</span>              <span class="n">data</span>         <span class="nb">type</span>
+<span class="n">temp</span>  <span class="p">{</span><span class="s1">'sensor'</span><span class="p">:</span> <span class="s1">'B'</span><span class="p">,</span> <span class="s1">'status'</span><span class="p">:</span> <span class="s1">'active'</span><span class="p">}</span>  <span class="p">[</span><span class="mf">273.15</span><span class="p">,</span> <span class="mf">280.15</span><span class="p">]</span>  <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
+<span class="n">wind</span>  <span class="p">{</span><span class="s1">'sensor'</span><span class="p">:</span> <span class="s1">'B'</span><span class="p">,</span> <span class="s1">'status'</span><span class="p">:</span> <span class="s1">'active'</span><span class="p">}</span>       <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">]</span>  <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="handling-configuration-settings">
+<h3>Handling Configuration Settings<a class="headerlink" href="#handling-configuration-settings" title="Link to this heading">#</a></h3>
+<p>You can define configuration settings directly on an object (or class) to take precedence over the behavior of <code class="docutils literal notranslate"><span class="pre">from_annotated</span></code>.
+This is particularly useful when using wrapper libraries where you cannot pass parameters to <code class="docutils literal notranslate"><span class="pre">from_annotated</span></code> directly.
+To do this, add the <code class="docutils literal notranslate"><span class="pre">__typespecs_config__</span></code> attribute and assign a dictionary of your settings.
+You can optionally type-hint it with <a class="reference external" href="https://astropenguin.github.io/typespecs/_apidoc/typespecs.html#typespecs.Config"><code class="docutils literal notranslate"><span class="pre">typespecs.Config</span></code></a> to benefit from static type checking.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Weather</span><span class="p">:</span>
+    <span class="n">__typespecs_config__</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">ts</span><span class="o">.</span><span class="n">Config</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"conflict"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"attrs"</span><span class="p">:</span> <span class="s2">"update"</span><span class="p">}}</span>
+
+    <span class="n">temp</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="n">Temp</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">"sensor"</span><span class="p">:</span> <span class="s2">"B"</span><span class="p">})]</span>
+    <span class="n">wind</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="n">Wind</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">"sensor"</span><span class="p">:</span> <span class="s2">"B"</span><span class="p">})]</span>
+
+
+<span class="n">weather</span> <span class="o">=</span> <span class="n">Weather</span><span class="p">([</span><span class="mf">273.15</span><span class="p">,</span> <span class="mf">280.15</span><span class="p">],</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">])</span>
+<span class="n">specs</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">from_annotated</span><span class="p">(</span><span class="n">weather</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">specs</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>                                    <span class="n">attrs</span>              <span class="n">data</span>         <span class="nb">type</span>
+<span class="n">temp</span>  <span class="p">{</span><span class="s1">'sensor'</span><span class="p">:</span> <span class="s1">'B'</span><span class="p">,</span> <span class="s1">'status'</span><span class="p">:</span> <span class="s1">'active'</span><span class="p">}</span>  <span class="p">[</span><span class="mf">273.15</span><span class="p">,</span> <span class="mf">280.15</span><span class="p">]</span>  <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
+<span class="n">wind</span>  <span class="p">{</span><span class="s1">'sensor'</span><span class="p">:</span> <span class="s1">'B'</span><span class="p">,</span> <span class="s1">'status'</span><span class="p">:</span> <span class="s1">'active'</span><span class="p">}</span>       <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">]</span>  <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="handling-string-annotations">
+<h3>Handling String Annotations<a class="headerlink" href="#handling-string-annotations" title="Link to this heading">#</a></h3>
+<p>Type hints given as strings are not evaluated, so type specifications in them are ignored.
+Note that all type hints in a module become strings if <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">__future__</span> <span class="pre">import</span> <span class="pre">annotations</span></code> is used.
+If you need string annotations, use Pydantic models (<code class="docutils literal notranslate"><span class="pre">pydantic.BaseModel</span></code>), because Pydantic evaluates them.</p>
+</section>
+<section id="handling-type-hint-s-directly">
+<h3>Handling Type Hint(s) Directly<a class="headerlink" href="#handling-type-hint-s-directly" title="Link to this heading">#</a></h3>
+<p>You can create a specification DataFrame from type hint(s) using <a class="reference external" href="https://astropenguin.github.io/typespecs/_apidoc/typespecs.html#typespecs.from_annotation"><code class="docutils literal notranslate"><span class="pre">typespecs.from_annotation</span></code></a> and <a class="reference external" href="https://astropenguin.github.io/typespecs/_apidoc/typespecs.html#typespecs.from_annotations"><code class="docutils literal notranslate"><span class="pre">typespecs.from_annotations</span></code></a>.
+This is useful when you want to directly handle type hints without defining them within a data structure.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">annotations</span> <span class="o">=</span> <span class="p">{</span>
+      <span class="s2">"temp"</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Dtype</span><span class="p">[</span><span class="nb">float</span><span class="p">]],</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"data"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Temperature"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"K"</span><span class="p">)],</span>
+      <span class="s2">"wind"</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Dtype</span><span class="p">[</span><span class="nb">float</span><span class="p">]],</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"data"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Wind speed"</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"m/s"</span><span class="p">)],</span>
+      <span class="s2">"loc"</span><span class="p">:</span> <span class="n">Ann</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ts</span><span class="o">.</span><span class="n">Spec</span><span class="p">(</span><span class="n">category</span><span class="o">=</span><span class="s2">"info"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Observed location"</span><span class="p">)],</span>
+<span class="p">}</span>
+<span class="n">specs</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">from_annotations</span><span class="p">(</span><span class="n">annotations</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">specs</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>      category            dtype               name           type  units
+temp      data  &lt;class 'float'&gt;        Temperature    list[float]      K
+wind      data  &lt;class 'float'&gt;         Wind speed    list[float]    m/s
+loc       info             &lt;NA&gt;  Observed location  &lt;class 'str'&gt;   &lt;NA&gt;
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">specs</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">from_annotation</span><span class="p">(</span><span class="n">annotations</span><span class="p">[</span><span class="s2">"temp"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">specs</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>      category            dtype         name         type  units
+root      data  &lt;class 'float'&gt;  Temperature  list[float]      K
+</pre></div>
+</div>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="right-next"
+       href="_apidoc/typespecs.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">typespecs package</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installation">Installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-usage">Basic Usage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-usage">Advanced Usage</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-nested-types">Handling Nested Types</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-missing-values">Handling Missing Values</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-metadata-conflicts">Handling Metadata Conflicts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-configuration-settings">Handling Configuration Settings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-string-annotations">Handling String Annotations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-type-hint-s-directly">Handling Type Hint(s) Directly</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/index.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026 Akio Taniguchi.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

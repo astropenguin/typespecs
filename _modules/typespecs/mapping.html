@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>typespecs.mapping &#8212; Typespecs 12.1.1 documentation</title>
+    <title>typespecs.mapping &#8212; Typespecs 13.0.0 documentation</title>
   
   
   
@@ -36,14 +36,14 @@
   <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
 <link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../../_static/documentation_options.js?v=c7653e69"></script>
+    <script src="../../_static/documentation_options.js?v=efb8cf6f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/typespecs/mapping';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://astropenguin.github.io/typespecs/_static/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '12.1.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '13.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -53,7 +53,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="12.1.1" />
+  <meta name="docsearch:version" content="13.0.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -395,7 +395,9 @@
                 <article class="bd-article">
                   
   <h1>Source code for typespecs.mapping</h1><div class="highlight"><pre>
-<span></span><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"fill"</span><span class="p">,</span> <span class="s2">"group"</span><span class="p">,</span> <span class="s2">"merge"</span><span class="p">,</span> <span class="s2">"pop"</span><span class="p">,</span> <span class="s2">"sort"</span><span class="p">]</span>
+<span></span><span class="sd">"""Operations for multiple mappings."""</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"fill"</span><span class="p">,</span> <span class="s2">"group"</span><span class="p">,</span> <span class="s2">"merge"</span><span class="p">,</span> <span class="s2">"pop"</span><span class="p">,</span> <span class="s2">"sort"</span><span class="p">]</span>
 
 <span class="c1"># standard library</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
@@ -411,7 +413,15 @@
 <span class="n">TValue</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"TValue"</span><span class="p">)</span>
 <span class="n">TMapping</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"TMapping"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">Mapping</span><span class="p">[</span><span class="n">Hashable</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span>
 <span class="n">Multiple</span> <span class="o">=</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">Hashable</span><span class="p">,</span> <span class="n">TValue</span><span class="p">]</span> <span class="o">|</span> <span class="n">TValue</span>
+<span class="sd">"""Type alias for either a single value or a mapping of keys to values."""</span>
+
 <span class="n">Resolver</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"override"</span><span class="p">,</span> <span class="s2">"update"</span><span class="p">]</span>
+<span class="sd">"""Type alias for a resolution of conflicts between old and new values.</span>
+
+<span class="sd">Either a function that takes old and new values and returns resolved value,</span>
+<span class="sd">or the name of a built-in resolution (``"override"`` or ``"update"``).</span>
+<span class="sd">``pandas.NA`` is given as the old value if there is no old value.</span>
+<span class="sd">"""</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SortKey</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
@@ -427,11 +437,14 @@
     <span class="n">filler</span><span class="p">:</span> <span class="n">Multiple</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span>
     <span class="o">/</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="n">Hashable</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">"""Fill missing keys in the given mappings.</span>
+<span class="w">    </span><span class="sd">"""Fill missing keys in given mappings.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        mappings: Iterable of mappings to fill.</span>
-<span class="sd">        filler: Value(s) to fill missing keys with.</span>
+<span class="sd">        filler: Value(s) to fill missing keys with. Either a single value</span>
+<span class="sd">            or a mapping of keys to values is accepted. In the latter case,</span>
+<span class="sd">            keys not in the mapping are filled with ``pandas.NA``,</span>
+<span class="sd">            and keys only in the mapping are added.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        List of filled dictionaries.</span>
@@ -464,14 +477,14 @@
     <span class="n">key</span><span class="p">:</span> <span class="n">Hashable</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">TMapping</span><span class="p">],</span> <span class="n">Hashable</span><span class="p">],</span>
     <span class="o">/</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">TMapping</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">"""Group the given mappings by the given key.</span>
+<span class="w">    </span><span class="sd">"""Group given mappings by given key.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        mappings: Iterable of mappings to group.</span>
 <span class="sd">        key: Key or function to group by.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        List of groups of mappings.</span>
+<span class="sd">        List of groups of mappings in the order of their first appearance.</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">key_of</span><span class="p">(</span><span class="n">mapping</span><span class="p">:</span> <span class="n">TMapping</span><span class="p">,</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Hashable</span><span class="p">:</span>
@@ -493,11 +506,13 @@
     <span class="n">resolver</span><span class="p">:</span> <span class="n">Multiple</span><span class="p">[</span><span class="n">Resolver</span><span class="p">],</span>
     <span class="o">/</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">TKey</span><span class="p">,</span> <span class="n">TValue</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Merge the given mappings into a single dictionary.</span>
+<span class="w">    </span><span class="sd">"""Merge given mappings into a single dictionary.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        mappings: Iterable of mappings to merge.</span>
-<span class="sd">        resolver: Function(s) to resolve conflicts.</span>
+<span class="sd">        mappings: Iterable of mappings to merge, from old to new.</span>
+<span class="sd">        resolver: Resolution(s) of conflicts. Either a single resolution</span>
+<span class="sd">            or a mapping of keys to resolutions is accepted. In the latter case,</span>
+<span class="sd">            ``"override"`` is used for keys not in the mapping.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Merged dictionary.</span>
@@ -534,10 +549,11 @@
     <span class="n">key</span><span class="p">:</span> <span class="n">TKey</span><span class="p">,</span>
     <span class="o">/</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">TValue</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Remove a key from the given mappings in-place.</span>
+<span class="w">    </span><span class="sd">"""Remove a key from given mappings in-place.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        mappings: Iterable of mappings to remove the key from.</span>
+<span class="sd">            Those without the key are ignored.</span>
 <span class="sd">        key: Key to be removed.</span>
 
 <span class="sd">    Returns:</span>
@@ -562,7 +578,7 @@
     <span class="o">*</span><span class="p">,</span>
     <span class="n">reverse</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">TMapping</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Sort the given mappings.</span>
+<span class="w">    </span><span class="sd">"""Sort given mappings.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        mappings: Iterable of mappings to sort.</span>
@@ -581,17 +597,40 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">keys_of</span><span class="p">(</span><span class="n">mappings</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="n">TKey</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="n">TKey</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Return a set of all keys in the given mappings."""</span>
+<span class="w">    </span><span class="sd">"""Return all keys in given mappings.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        mappings: Iterable of mappings to get keys from.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Set of the keys.</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="p">{</span><span class="n">key</span> <span class="k">for</span> <span class="n">mapping</span> <span class="ow">in</span> <span class="n">mappings</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">mapping</span><span class="p">}</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">override</span><span class="p">(</span><span class="n">old</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">new</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Override the old value with the new value."""</span>
+<span class="w">    </span><span class="sd">"""Override old value with new value.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        old: Old value.</span>
+<span class="sd">        new: New value.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        New value if it is not ``pandas.NA``. Old value otherwise.</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">old</span> <span class="k">if</span> <span class="n">new</span> <span class="ow">is</span> <span class="n">pd</span><span class="o">.</span><span class="n">NA</span> <span class="k">else</span> <span class="n">new</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">old</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">new</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Update the old value with the new value."""</span>
+<span class="w">    </span><span class="sd">"""Update old mapping with new mapping.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        old: Old mapping or ``pandas.NA``.</span>
+<span class="sd">        new: New mapping or ``pandas.NA``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Updated dictionary. If either is ``pandas.NA``, the other is returned.</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">old</span> <span class="ow">is</span> <span class="n">pd</span><span class="o">.</span><span class="n">NA</span> <span class="ow">or</span> <span class="n">new</span> <span class="ow">is</span> <span class="n">pd</span><span class="o">.</span><span class="n">NA</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">override</span><span class="p">(</span><span class="n">old</span><span class="p">,</span> <span class="n">new</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
