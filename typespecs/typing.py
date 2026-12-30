@@ -75,6 +75,10 @@ def get_annotations(cls_or_obj: Any, /) -> dict[str, Any]:
         in multiple inheritance. This ensures that the metadata come from
         the same annotations as those used for the fields
         (e.g., for the validation by Pydantic).
+
+        String annotations (e.g., by ``from __future__ import annotations``)
+        are not evaluated by this function, so metadata in them are not found.
+        Those of Pydantic models are found because Pydantic evaluates them.
     """
     if isinstance(cls_or_obj, type):
         cls: Any = cls_or_obj

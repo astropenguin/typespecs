@@ -227,6 +227,12 @@ temp  {'sensor': 'B', 'status': 'active'}  [273.15, 280.15]  list[float]
 wind  {'sensor': 'B', 'status': 'active'}       [5.0, 10.0]  list[float]
 ```
 
+### Handling String Annotations
+
+Type hints given as strings are not evaluated, so type specifications in them are ignored.
+Note that all type hints in a module become strings if `from __future__ import annotations` is used.
+If you need string annotations, use Pydantic models (`pydantic.BaseModel`), because Pydantic evaluates them.
+
 ### Handling Type Hint(s) Directly
 
 You can create a specification DataFrame from type hint(s) using [`typespecs.from_annotation`](https://astropenguin.github.io/typespecs/_apidoc/typespecs.html#typespecs.from_annotation) and [`typespecs.from_annotations`](https://astropenguin.github.io/typespecs/_apidoc/typespecs.html#typespecs.from_annotations).
