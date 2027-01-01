@@ -118,9 +118,16 @@ class Config(TypedDict):
 class Spec(ReadonlyDict[Hashable, Any]):
     """Type specification.
 
-    This is a subclass of the read-only dictionary without any runtime modifications.
+    This is a subclass of the read-only dictionary with only the hash modified.
     It is intended to distinguish a type specification from other type metadata.
+
+    The hash is unique to each object and does not depend on the contents.
+    This allows ``Annotated`` with any contents to be used in unions, and prevents
+    ``typing`` from replacing it by a cached one whose contents are equal
+    but have different types (e.g., ``1``, ``1.0``, and ``True``).
     """
+
+    __hash__ = object.__hash__
 
     if TYPE_CHECKING:
 
@@ -148,8 +155,7 @@ class DataSpec(Spec):
     """Type specification for the actual data of an annotation.
 
     It is not hashable, so that ``Annotated`` with it is not cached by ``typing``.
-    Otherwise, the data could be replaced by another one that is equal to it
-    but has a different type (e.g., ``1``, ``1.0``, and ``True``).
+    Otherwise, the data would be kept in memory by the cache after use.
     """
 
     __hash__ = None  # pyright: ignore[reportAssignmentType]

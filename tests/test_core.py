@@ -83,6 +83,20 @@ def test_from_annotated_with_equal_data() -> None:
         assert ts.from_annotated(Data(value)).data["value"] is value
 
 
+def test_from_annotated_with_equal_specs() -> None:
+    for value in (1, 1.0, True, (1, 2), (1.0, 2.0), [1, 2], [1.0, 2.0]):
+
+        @dataclass
+        class Data:
+            a: Ann[Any, ts.Spec(value=value)]
+            b: Ann[int, ts.Spec(value=value)] | None
+            c: list[Ann[int, ts.Spec(value=value)]]
+            d: list[Ann[int, ts.Spec(value=value)]] | None
+
+        specs = ts.from_annotated(Data(0, 0, [0], [0]))
+        assert all(spec is value for spec in specs["value"])
+
+
 def test_from_annotated_with_inheritance() -> None:
     @dataclass
     class Child(Weather):
