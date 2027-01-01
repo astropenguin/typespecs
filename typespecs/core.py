@@ -121,13 +121,18 @@ class Spec(ReadonlyDict[Hashable, Any]):
     This is a subclass of the read-only dictionary with only the hash modified.
     It is intended to distinguish a type specification from other type metadata.
 
-    The hash is unique to each object and does not depend on the contents.
-    This allows ``Annotated`` with any contents to be used in unions, and prevents
-    ``typing`` from replacing it by a cached one whose contents are equal
-    but have different types (e.g., ``1``, ``1.0``, and ``True``).
+    Unlike the read-only dictionary, type specifications may have different hashes
+    even if they are equal: the hash also depends on the types and string
+    representations of the values. For example, ``Spec(a=1)`` and ``Spec(a=True)``
+    are equal but have different hashes, and are thus different keys
+    of a dictionary. This prevents ``typing``, which caches type hints,
+    from replacing one of them by the other.
     """
 
-    __hash__ = object.__hash__
+    def __hash__(self) -> int:
+        """Return ``hash(self)``."""
+        items: Iterable[Any] = ((k, type(v), repr(v)) for k, v in self.items())
+        return hash((super().__hash__(), frozenset(items)))
 
     if TYPE_CHECKING:
 

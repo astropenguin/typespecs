@@ -42,6 +42,14 @@ ANNOTATIONS = {
 }
 
 
+def test_spec_hash() -> None:
+    assert hash(ts.Spec(a=1, b=2)) == hash(ts.Spec(b=2, a=1))
+
+    for left, right in ((1, 1.0), (1, True), (0.0, -0.0), ((1,), (1.0,))):
+        assert ts.Spec(a=left) == ts.Spec(a=right)
+        assert hash(ts.Spec(a=left)) != hash(ts.Spec(a=right))
+
+
 def test_from_annotated() -> None:
     obj = Weather(temp=[20.0, 25.0], wind=[3.0, 5.0])
     specs = pd.DataFrame(
@@ -84,7 +92,7 @@ def test_from_annotated_with_equal_data() -> None:
 
 
 def test_from_annotated_with_equal_specs() -> None:
-    for value in (1, 1.0, True, (1, 2), (1.0, 2.0), [1, 2], [1.0, 2.0]):
+    for value in (1, 1.0, True, (1, 2), (1.0, 2.0)):
 
         @dataclass
         class Data:

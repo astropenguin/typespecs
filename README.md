@@ -233,6 +233,21 @@ Type hints given as strings are not evaluated, so type specifications in them ar
 Note that all type hints in a module become strings if `from __future__ import annotations` is used.
 If you need string annotations, use Pydantic models (`pydantic.BaseModel`), because Pydantic evaluates them.
 
+### Comparing Specifications
+
+The `Spec` object behaves in the same way as [`ReadonlyDict`](https://github.com/astropenguin/readonlydict) except for its hash, which also distinguishes equal values that have different types or string representations (e.g., `1`, `1.0`, and `True`).
+This is because Python caches type hints by their hashes: without it, `Ann[int, ts.Spec(flag=1)]` could be replaced by `Ann[int, ts.Spec(flag=True)]` defined elsewhere.
+
+```python
+from readonlydict import ReadonlyDict
+
+ts.Spec(flag=1) == ts.Spec(flag=True)  # True (same as ReadonlyDict)
+
+len({ReadonlyDict(flag=1), ReadonlyDict(flag=True)})  # 1
+len({ts.Spec(flag=1), ts.Spec(flag=True)})  # 2
+len({ts.Spec(flag=1), ts.Spec(flag=1)})  # 1
+```
+
 ### Handling Type Hint(s) Directly
 
 You can create a specification DataFrame from type hint(s) using [`typespecs.from_annotation`](https://astropenguin.github.io/typespecs/_apidoc/typespecs.html#typespecs.from_annotation) and [`typespecs.from_annotations`](https://astropenguin.github.io/typespecs/_apidoc/typespecs.html#typespecs.from_annotations).
