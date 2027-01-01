@@ -10,13 +10,13 @@ __all__ = [
 ]
 
 # standard library
+from collections import UserDict
 from collections.abc import Hashable, Iterable, Iterator, Mapping
 from enum import Enum, auto
 from typing import TYPE_CHECKING, Annotated, Any, NotRequired, Self, TypeVar, overload
 
 # dependencies
 import pandas as pd
-from readonlydict import Items, ReadonlyDict
 from typing_extensions import TypedDict
 
 from .mapping import (
@@ -115,55 +115,34 @@ class Config(TypedDict):
     """
 
 
-class Spec(ReadonlyDict[Hashable, Any]):
+class Spec(UserDict[Hashable, Any]):
     """Type specification.
 
-    This is a subclass of the read-only dictionary with only the hash modified.
+    This is a subclass of the user dictionary without any runtime modifications.
     It is intended to distinguish a type specification from other type metadata.
 
-    Unlike the read-only dictionary, type specifications may have different hashes
-    even if they are equal: the hash also depends on the types and string
-    representations of the values. For example, ``Spec(a=1)`` and ``Spec(a=True)``
-    are equal but have different hashes, and are thus different keys
-    of a dictionary. This prevents ``typing``, which caches type hints,
-    from replacing one of them by the other.
+    It is not hashable in the same way as the built-in dictionary,
+    so that ``Annotated`` with it is not cached by ``typing``. Otherwise,
+    it could be replaced by another one that is equal to it
+    but has values of different types (e.g., ``1``, ``1.0``, and ``True``).
     """
-
-    def __hash__(self) -> int:
-        """Return ``hash(self)``."""
-        items: Iterable[Any] = ((k, type(v), repr(v)) for k, v in self.items())
-        return hash((super().__hash__(), frozenset(items)))
 
     if TYPE_CHECKING:
 
         @overload
-        def __new__(cls, iterable: Items[TKey, Any], /, **kwargs: Any) -> Self: ...
+        def __init__(
+            self, iterable: Iterable[tuple[TKey, Any]], /, **kwargs: Any
+        ) -> None: ...
         @overload
-        def __new__(cls, mapping: Mapping[TKey, Any], /, **kwargs: Any) -> Self: ...
+        def __init__(self, mapping: Mapping[TKey, Any], /, **kwargs: Any) -> None: ...
         @overload
-        def __new__(cls, **kwargs: Any) -> Self: ...
-        def __new__(cls, *args: Any, **kwargs: Any) -> Any: ...
+        def __init__(self, **kwargs: Any) -> None: ...
+        def __init__(self, *args: Any, **kwargs: Any) -> None: ...
 
-        @overload
         @classmethod
-        def fromkeys(cls, iterable: Iterable[TKey], /) -> Self: ...
-        @overload
-        @classmethod
-        def fromkeys(cls, iterable: Iterable[TKey], value: Any, /) -> Self: ...
-        @classmethod
-        def fromkeys(cls, *args: Any, **kwargs: Any) -> Any: ...
+        def fromkeys(cls, iterable: Iterable[TKey], value: Any = None) -> Self: ...
 
-        def __or__(self, other: Mapping[TKey, Any], /) -> Self: ...
-
-
-class DataSpec(Spec):
-    """Type specification for the actual data of an annotation.
-
-    It is not hashable, so that ``Annotated`` with it is not cached by ``typing``.
-    Otherwise, the data would be kept in memory by the cache after use.
-    """
-
-    __hash__ = None  # pyright: ignore[reportAssignmentType]
+        def __or__(self, other: UserDict[TKey, Any] | dict[TKey, Any]) -> Self: ...
 
 
 def from_annotated(
@@ -225,7 +204,7 @@ def from_annotated(
         annotations: dict[str, Any] = {}
 
         for index, annotation in get_annotations(obj).items():
-            spec = DataSpec({data: getattr(obj, index, pd.NA)})
+            spec = Spec({data: getattr(obj, index, pd.NA)})
             annotations[index] = Annotated[annotation, spec]
 
     annotations.pop("__typespecs_config__", None)

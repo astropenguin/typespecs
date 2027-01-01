@@ -1224,15 +1224,6 @@ wheels = [
 ]
 
 [[package]]
-name = "readonlydict"
-version = "2.2.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/a2/69/9e2b34368de3062e87c753f6f4f5bad1a70ef01c45ecfd6c6fe3e59143a6/readonlydict-2.2.0.tar.gz", hash = "sha256:ec530942aae7a13070ea97c1fe65c3ca60edce97517ba389a3edde65b7c0c40c", size = 90180, upload-time = "2026-12-28T16:17:40.212Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/53/5d/1324d23445a3b0adce86c9e8eacd70c07dc45843000186095f8f36d24545/readonlydict-2.2.0-py3-none-any.whl", hash = "sha256:62717e4a8fe6b51e1820507e9f23289765d3e8f6a2ed0dbdd9f25f76379a8b53", size = 5634, upload-time = "2026-12-28T16:17:39.377Z" },
-]
-
-[[package]]
 name = "requests"
 version = "2.34.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1509,7 +1500,6 @@ version = "13.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "pandas" },
-    { name = "readonlydict" },
     { name = "typing-extensions" },
 ]
 
@@ -1535,7 +1525,6 @@ dev = ">=3.11.5"
 [package.metadata]
 requires-dist = [
     { name = "pandas", specifier = ">=2" },
-    { name = "readonlydict", specifier = ">=2" },
     { name = "typing-extensions", specifier = ">=4" },
 ]
 

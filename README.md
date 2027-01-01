@@ -11,7 +11,7 @@ Data specifications via type hints
 ## Overview
 
 **Typespecs** is a lightweight Python library that leverages [`typing.Annotated`](https://docs.python.org/3.14/library/typing.html#typing.Annotated) to manage metadata (category, description, units, ...) within the type hints of your data structures.
-It offers a dedicated read-only dictionary called a **type specification** to attach your metadata to your type hints.
+It offers a dedicated dictionary called a **type specification** to attach your metadata to your type hints.
 This approach keeps your code clean and seamlessly coexists with other `Annotated`-based libraries such as [Pydantic](https://pydantic.dev/).
 Finally, the attached metadata can be extracted and aggregated into a [`pandas.DataFrame`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html) object called a **specification DataFrame**, making it easier to manage it using the rich PyData ecosystem.
 
@@ -24,7 +24,7 @@ pip install typespecs
 ## Basic Usage
 
 You can create and attach a type specification, [`typespecs.Spec(key=value, ...)`](https://astropenguin.github.io/typespecs/_apidoc/typespecs.html#typespecs.Spec), to a type hint of your data structure such as [Python's Data Classes](https://docs.python.org/3.14/library/dataclasses.html) and [Pydantic models](https://pydantic.dev/docs/validation/latest/concepts/models/).
-The `Spec` object acts as a read-only dictionary, ensuring your metadata remains immutable and safe from runtime modifications.
+The `Spec` object acts as a dictionary, and can have any values including unhashable ones (e.g., lists and dictionaries).
 Once your data structure is defined, use [`typespecs.from_annotated(obj)`](https://astropenguin.github.io/typespecs/_apidoc/typespecs.html#typespecs.from_annotated) to extract and aggregate the attached metadata into a specification DataFrame.
 By default, the actual data and the metadata-stripped type hints will also be stored in the `data` and `type` columns, respectively (you can control this behavior using the `data` and `type` parameters in `from_annotated`).
 
@@ -78,6 +78,10 @@ temp      data  [273.15, 280.15]  Temperature    list[float]      K
 wind      data       [5.0, 10.0]   Wind speed    list[float]    m/s
 loc       info             Tokyo         City  <class 'str'>   <NA>
 ```
+
+> [!NOTE]
+> To use a type hint with a `Spec` object in a union (e.g., `Ann[int, ts.Spec(units="K")] | None`), Python 3.11.9, 3.12.3, or later is required.
+> Earlier versions (3.11.0–3.11.8 and 3.12.0–3.12.2) raise a `TypeError`, because they do not support unhashable metadata in unions.
 
 ## Advanced Usage
 
@@ -232,21 +236,6 @@ wind  {'sensor': 'B', 'status': 'active'}       [5.0, 10.0]  list[float]
 Type hints given as strings are not evaluated, so type specifications in them are ignored.
 Note that all type hints in a module become strings if `from __future__ import annotations` is used.
 If you need string annotations, use Pydantic models (`pydantic.BaseModel`), because Pydantic evaluates them.
-
-### Comparing Specifications
-
-The `Spec` object behaves in the same way as [`ReadonlyDict`](https://github.com/astropenguin/readonlydict) except for its hash, which also distinguishes equal values that have different types or string representations (e.g., `1`, `1.0`, and `True`).
-This is because Python caches type hints by their hashes: without it, `Ann[int, ts.Spec(flag=1)]` could be replaced by `Ann[int, ts.Spec(flag=True)]` defined elsewhere.
-
-```python
-from readonlydict import ReadonlyDict
-
-ts.Spec(flag=1) == ts.Spec(flag=True)  # True (same as ReadonlyDict)
-
-len({ReadonlyDict(flag=1), ReadonlyDict(flag=True)})  # 1
-len({ts.Spec(flag=1), ts.Spec(flag=True)})  # 2
-len({ts.Spec(flag=1), ts.Spec(flag=1)})  # 1
-```
 
 ### Handling Type Hint(s) Directly
 

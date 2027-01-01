@@ -42,12 +42,15 @@ ANNOTATIONS = {
 }
 
 
-def test_spec_hash() -> None:
-    assert hash(ts.Spec(a=1, b=2)) == hash(ts.Spec(b=2, a=1))
+def test_spec() -> None:
+    spec = ts.Spec(a=1)
 
-    for left, right in ((1, 1.0), (1, True), (0.0, -0.0), ((1,), (1.0,))):
-        assert ts.Spec(a=left) == ts.Spec(a=right)
-        assert hash(ts.Spec(a=left)) != hash(ts.Spec(a=right))
+    for other in (spec | {"b": 2}, {"b": 2} | spec, spec | ts.Spec(b=2)):
+        assert isinstance(other, ts.Spec)
+        assert other == {"a": 1, "b": 2}
+
+    assert isinstance(spec.copy(), ts.Spec)
+    assert spec.copy() == spec
 
 
 def test_from_annotated() -> None:
