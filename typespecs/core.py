@@ -144,6 +144,17 @@ class Spec(ReadonlyDict[Hashable, Any]):
         def __or__(self, other: Mapping[TKey, Any], /) -> Self: ...
 
 
+class DataSpec(Spec):
+    """Type specification for the actual data of an annotation.
+
+    It is not hashable, so that ``Annotated`` with it is not cached by ``typing``.
+    Otherwise, the data could be replaced by another one that is equal to it
+    but has a different type (e.g., ``1``, ``1.0``, and ``True``).
+    """
+
+    __hash__ = None  # pyright: ignore[reportAssignmentType]
+
+
 def from_annotated(
     obj: Any,
     /,
@@ -203,7 +214,7 @@ def from_annotated(
         annotations: dict[str, Any] = {}
 
         for index, annotation in get_annotations(obj).items():
-            spec = Spec({data: getattr(obj, index, pd.NA)})
+            spec = DataSpec({data: getattr(obj, index, pd.NA)})
             annotations[index] = Annotated[annotation, spec]
 
     annotations.pop("__typespecs_config__", None)

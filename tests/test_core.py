@@ -1,6 +1,7 @@
 # standard library
 from dataclasses import dataclass
 from typing import Annotated as Ann
+from typing import Any
 
 # dependencies
 import pandas as pd
@@ -71,6 +72,15 @@ def test_from_annotated() -> None:
         specs,
         check_exact=True,
     )
+
+
+def test_from_annotated_with_equal_data() -> None:
+    @dataclass
+    class Data:
+        value: Ann[Any, ts.Spec(name="Value")]
+
+    for value in (1, 1.0, True, (1, 2), (1.0, 2.0)):
+        assert ts.from_annotated(Data(value)).data["value"] is value
 
 
 def test_from_annotated_with_inheritance() -> None:
