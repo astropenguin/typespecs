@@ -144,6 +144,8 @@ class Spec(UserDict[Hashable, Any]):
 
         def __or__(self, other: UserDict[TKey, Any] | dict[TKey, Any]) -> Self: ...
 
+        def __ror__(self, other: UserDict[TKey, Any] | dict[TKey, Any]) -> Self: ...
+
 
 def from_annotated(
     obj: Any,
