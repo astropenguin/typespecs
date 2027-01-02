@@ -1,6 +1,7 @@
 # standard library
 from dataclasses import dataclass
 from typing import Annotated as Ann
+from typing import Any, assert_type
 
 # dependencies
 import pandas as pd
@@ -41,6 +42,26 @@ ANNOTATIONS = {
 }
 
 
+def test_spec() -> None:
+    for spec in (
+        assert_type(ts.Spec(a=1, b=2), ts.Spec),
+        assert_type(ts.Spec({"a": 1}, b=2), ts.Spec),
+        assert_type(ts.Spec([("a", 1)], b=2), ts.Spec),
+        assert_type(ts.Spec(a=1, b=2).copy(), ts.Spec),
+        assert_type(ts.Spec(a=1) | {"b": 2}, ts.Spec),
+        assert_type({"a": 1} | ts.Spec(b=2), ts.Spec),
+        assert_type(ts.Spec(a=1) | ts.Spec(b=2), ts.Spec),
+    ):
+        assert isinstance(spec, ts.Spec)
+        assert spec == {"a": 1, "b": 2}
+
+
+def test_spec_with_fromkeys() -> None:
+    spec = assert_type(ts.Spec.fromkeys(["a", "b"], 1), ts.Spec)
+    assert isinstance(spec, ts.Spec)
+    assert spec == {"a": 1, "b": 1}
+
+
 def test_from_annotated() -> None:
     obj = Weather(temp=[20.0, 25.0], wind=[3.0, 5.0])
     specs = pd.DataFrame(
@@ -71,6 +92,29 @@ def test_from_annotated() -> None:
         specs,
         check_exact=True,
     )
+
+
+def test_from_annotated_with_equal_data() -> None:
+    @dataclass
+    class Data:
+        value: Ann[Any, ts.Spec(name="Value")]
+
+    for value in (1, 1.0, True, (1, 2), (1.0, 2.0)):
+        assert ts.from_annotated(Data(value)).data["value"] is value
+
+
+def test_from_annotated_with_equal_specs() -> None:
+    for value in (1, 1.0, True, (1, 2), (1.0, 2.0)):
+
+        @dataclass
+        class Data:
+            a: Ann[Any, ts.Spec(value=value)]
+            b: Ann[int, ts.Spec(value=value)] | None
+            c: list[Ann[int, ts.Spec(value=value)]]
+            d: list[Ann[int, ts.Spec(value=value)]] | None
+
+        specs = ts.from_annotated(Data(0, 0, [0], [0]))
+        assert all(spec is value for spec in specs["value"])
 
 
 def test_from_annotated_with_inheritance() -> None:

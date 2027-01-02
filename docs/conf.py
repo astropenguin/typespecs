@@ -25,3 +25,4 @@ html_theme_options = {
         "version_match": version,
     },
 }
+myst_enable_extensions = ["alert"]

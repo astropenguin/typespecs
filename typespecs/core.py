@@ -10,13 +10,13 @@ __all__ = [
 ]
 
 # standard library
+from collections import UserDict
 from collections.abc import Hashable, Iterable, Iterator, Mapping
 from enum import Enum, auto
 from typing import TYPE_CHECKING, Annotated, Any, NotRequired, Self, TypeVar, overload
 
 # dependencies
 import pandas as pd
-from readonlydict import Items, ReadonlyDict
 from typing_extensions import TypedDict
 
 from .mapping import (
@@ -115,33 +115,35 @@ class Config(TypedDict):
     """
 
 
-class Spec(ReadonlyDict[Hashable, Any]):
+class Spec(UserDict[Hashable, Any]):
     """Type specification.
 
-    This is a subclass of the read-only dictionary without any runtime modifications.
+    This is a subclass of the user dictionary without any runtime modifications.
     It is intended to distinguish a type specification from other type metadata.
+
+    It is not hashable in the same way as the built-in dictionary,
+    so that ``Annotated`` with it is not cached by ``typing``. Otherwise,
+    it could be replaced by another one that is equal to it
+    but has values of different types (e.g., ``1``, ``1.0``, and ``True``).
     """
 
     if TYPE_CHECKING:
+        # fmt: off
+        @overload
+        def __init__(self, iterable: Iterable[tuple[TKey, Any]], /, **kwargs: Any) -> None: ...
+        @overload
+        def __init__(self, mapping: Mapping[TKey, Any], /, **kwargs: Any) -> None: ...
+        @overload
+        def __init__(self, **kwargs: Any) -> None: ...
+        def __init__(self, *args: Any, **kwargs: Any) -> None: ...
+        # fmt: on
 
-        @overload
-        def __new__(cls, iterable: Items[TKey, Any], /, **kwargs: Any) -> Self: ...
-        @overload
-        def __new__(cls, mapping: Mapping[TKey, Any], /, **kwargs: Any) -> Self: ...
-        @overload
-        def __new__(cls, **kwargs: Any) -> Self: ...
-        def __new__(cls, *args: Any, **kwargs: Any) -> Any: ...
+        @classmethod
+        def fromkeys(cls, iterable: Iterable[TKey], value: Any = None) -> Self: ...
 
-        @overload
-        @classmethod
-        def fromkeys(cls, iterable: Iterable[TKey], /) -> Self: ...
-        @overload
-        @classmethod
-        def fromkeys(cls, iterable: Iterable[TKey], value: Any, /) -> Self: ...
-        @classmethod
-        def fromkeys(cls, *args: Any, **kwargs: Any) -> Any: ...
+        def __or__(self, other: UserDict[TKey, Any] | dict[TKey, Any]) -> Self: ...
 
-        def __or__(self, other: Mapping[TKey, Any], /) -> Self: ...
+        def __ror__(self, other: UserDict[TKey, Any] | dict[TKey, Any]) -> Self: ...
 
 
 def from_annotated(
