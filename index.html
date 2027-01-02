@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Typespecs &#8212; Typespecs 13.0.0 documentation</title>
+    <title>Typespecs &#8212; Typespecs 14.0.0 documentation</title>
   
   
   
@@ -37,14 +37,14 @@
   <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
 <link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="_static/documentation_options.js?v=efb8cf6f"></script>
+    <script src="_static/documentation_options.js?v=707b797e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.26.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://astropenguin.github.io/typespecs/_static/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '13.0.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '14.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="13.0.0" />
+  <meta name="docsearch:version" content="14.0.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -384,7 +384,7 @@
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
 <p><strong>Typespecs</strong> is a lightweight Python library that leverages <a class="reference external" href="https://docs.python.org/3.14/library/typing.html#typing.Annotated"><code class="docutils literal notranslate"><span class="pre">typing.Annotated</span></code></a> to manage metadata (category, description, units, …) within the type hints of your data structures.
-It offers a dedicated read-only dictionary called a <strong>type specification</strong> to attach your metadata to your type hints.
+It offers a dedicated dictionary called a <strong>type specification</strong> to attach your metadata to your type hints.
 This approach keeps your code clean and seamlessly coexists with other <code class="docutils literal notranslate"><span class="pre">Annotated</span></code>-based libraries such as <a class="reference external" href="https://pydantic.dev/">Pydantic</a>.
 Finally, the attached metadata can be extracted and aggregated into a <a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html"><code class="docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a> object called a <strong>specification DataFrame</strong>, making it easier to manage it using the rich PyData ecosystem.</p>
 </section>
@@ -397,7 +397,7 @@ Finally, the attached metadata can be extracted and aggregated into a <a class="
 <section id="basic-usage">
 <h2>Basic Usage<a class="headerlink" href="#basic-usage" title="Link to this heading">#</a></h2>
 <p>You can create and attach a type specification, <a class="reference external" href="https://astropenguin.github.io/typespecs/_apidoc/typespecs.html#typespecs.Spec"><code class="docutils literal notranslate"><span class="pre">typespecs.Spec(key=value,</span> <span class="pre">...)</span></code></a>, to a type hint of your data structure such as <a class="reference external" href="https://docs.python.org/3.14/library/dataclasses.html">Python’s Data Classes</a> and <a class="reference external" href="https://pydantic.dev/docs/validation/latest/concepts/models/">Pydantic models</a>.
-The <code class="docutils literal notranslate"><span class="pre">Spec</span></code> object acts as a read-only dictionary, ensuring your metadata remains immutable and safe from runtime modifications.
+The <code class="docutils literal notranslate"><span class="pre">Spec</span></code> object acts as a dictionary, and can have any values including unhashable ones (e.g., lists and dictionaries).
 Once your data structure is defined, use <a class="reference external" href="https://astropenguin.github.io/typespecs/_apidoc/typespecs.html#typespecs.from_annotated"><code class="docutils literal notranslate"><span class="pre">typespecs.from_annotated(obj)</span></code></a> to extract and aggregate the attached metadata into a specification DataFrame.
 By default, the actual data and the metadata-stripped type hints will also be stored in the <code class="docutils literal notranslate"><span class="pre">data</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> columns, respectively (you can control this behavior using the <code class="docutils literal notranslate"><span class="pre">data</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> parameters in <code class="docutils literal notranslate"><span class="pre">from_annotated</span></code>).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">typespecs</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ts</span>
@@ -447,6 +447,11 @@ temp      data  [273.15, 280.15]  Temperature    list[float]      K
 wind      data       [5.0, 10.0]   Wind speed    list[float]    m/s
 loc       info             Tokyo         City  &lt;class 'str'&gt;   &lt;NA&gt;
 </pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To use a type hint with a <code class="docutils literal notranslate"><span class="pre">Spec</span></code> object in a union (e.g., <code class="docutils literal notranslate"><span class="pre">Ann[int,</span> <span class="pre">ts.Spec(units=&quot;K&quot;)]</span> <span class="pre">|</span> <span class="pre">None</span></code>), Python 3.11.9, 3.12.3, or later is required.
+Earlier versions (3.11.0–3.11.8 and 3.12.0–3.12.2) raise a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>, because they do not support unhashable metadata in unions.</p>
 </div>
 </section>
 <section id="advanced-usage">
