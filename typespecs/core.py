@@ -64,8 +64,6 @@ class Consts(Enum):
 
 # type hints
 TKey = TypeVar("TKey", bound=Hashable)
-Items = Iterable[tuple[TKey, Any]]
-"""Type alias for an iterable of key-value pairs of a type specification."""
 
 
 class Config(TypedDict):
@@ -130,14 +128,15 @@ class Spec(UserDict[Hashable, Any]):
     """
 
     if TYPE_CHECKING:
-
+        # fmt: off
         @overload
-        def __init__(self, iterable: Items[TKey], /, **kwargs: Any) -> None: ...
+        def __init__(self, iterable: Iterable[tuple[TKey, Any]], /, **kwargs: Any) -> None: ...
         @overload
         def __init__(self, mapping: Mapping[TKey, Any], /, **kwargs: Any) -> None: ...
         @overload
         def __init__(self, **kwargs: Any) -> None: ...
         def __init__(self, *args: Any, **kwargs: Any) -> None: ...
+        # fmt: on
 
         @classmethod
         def fromkeys(cls, iterable: Iterable[TKey], value: Any = None) -> Self: ...
