@@ -1531,7 +1531,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "ipython", marker = "python_full_version >= '3.11.5'", specifier = ">=9" },
-    { name = "myst-parser", marker = "python_full_version >= '3.11.5'", specifier = ">=5.1" },
+    { name = "myst-parser", marker = "python_full_version >= '3.11.5'", specifier = ">=5" },
     { name = "pandas-stubs", marker = "python_full_version >= '3.11.5'", specifier = ">=2" },
     { name = "pydantic", marker = "python_full_version >= '3.11.5'", specifier = ">=2" },
     { name = "pydata-sphinx-theme", marker = "python_full_version >= '3.11.5'", specifier = ">=0.19" },

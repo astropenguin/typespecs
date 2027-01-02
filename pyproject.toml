@@ -44,7 +44,7 @@ build-backend = "hatchling.build"
 [dependency-groups]
 dev = [
   "ipython>=9",
-  "myst-parser>=5.1",
+  "myst-parser>=5",
   "pandas-stubs>=2",
   "pydantic>=2",
   "pydata-sphinx-theme>=0.19",
