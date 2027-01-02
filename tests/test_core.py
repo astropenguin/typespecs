@@ -1,7 +1,7 @@
 # standard library
 from dataclasses import dataclass
 from typing import Annotated as Ann
-from typing import Any
+from typing import Any, assert_type
 
 # dependencies
 import pandas as pd
@@ -43,14 +43,23 @@ ANNOTATIONS = {
 
 
 def test_spec() -> None:
-    spec = ts.Spec(a=1)
+    for spec in (
+        assert_type(ts.Spec(a=1, b=2), ts.Spec),
+        assert_type(ts.Spec({"a": 1}, b=2), ts.Spec),
+        assert_type(ts.Spec([("a", 1)], b=2), ts.Spec),
+        assert_type(ts.Spec(a=1, b=2).copy(), ts.Spec),
+        assert_type(ts.Spec(a=1) | {"b": 2}, ts.Spec),
+        assert_type({"a": 1} | ts.Spec(b=2), ts.Spec),
+        assert_type(ts.Spec(a=1) | ts.Spec(b=2), ts.Spec),
+    ):
+        assert isinstance(spec, ts.Spec)
+        assert spec == {"a": 1, "b": 2}
 
-    for other in (spec | {"b": 2}, {"b": 2} | spec, spec | ts.Spec(b=2)):
-        assert isinstance(other, ts.Spec)
-        assert other == {"a": 1, "b": 2}
 
-    assert isinstance(spec.copy(), ts.Spec)
-    assert spec.copy() == spec
+def test_spec_with_fromkeys() -> None:
+    spec = assert_type(ts.Spec.fromkeys(["a", "b"], 1), ts.Spec)
+    assert isinstance(spec, ts.Spec)
+    assert spec == {"a": 1, "b": 1}
 
 
 def test_from_annotated() -> None:
